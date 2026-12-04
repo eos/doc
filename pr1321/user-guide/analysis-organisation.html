@@ -1,0 +1,1443 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Analysis Organisation &mdash; EOS 1.1.1 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/contentui.css" />
+      <link rel="stylesheet" type="text/css" href="../_static/nbsphinx-code-cells.css?v=2aa19091" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=ae43863c" />
+
+  
+    <link rel="canonical" href="https://eos.github.io/doc/user-guide/analysis-organisation.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=58fbf978"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/contentui.js"></script>
+      <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+      <script src="https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@^1.0.1/dist/embed-amd.js"></script>
+      <script>window.MathJax = {"tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true}, "options": {"ignoreHtmlClass": "tex2jax_ignore|mathjax_ignore|document", "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+      <script src="../_static/js/version-banner.js?v=cfe90da2"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Common Tasks in Phenomenological Analyses" href="tasks.html" />
+    <link rel="prev" title="Detector-Level PDFs" href="detector-level.html" />
+  <script>
+    window.EOS_DOC = {
+        release: "",
+        root:    "../"
+    };
+  </script>
+
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            EOS
+              <img src="../_static/github-eos-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <div id="eos-version-selector" class="eos-version-selector" hidden></div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">User Guide</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="basics.html">Basics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="predictions.html">Theory Predictions and their Uncertainties</a></li>
+<li class="toctree-l2"><a class="reference internal" href="inference.html">Parameter Inference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="simulation.html">Simulation of Pseudo Events</a></li>
+<li class="toctree-l2"><a class="reference internal" href="detector-level.html">Detector-Level PDFs</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Analysis Organisation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#Defining-the-Building-Blocks">Defining the Building Blocks</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#Defining-parameters">Defining parameters</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Defining-priors">Defining priors</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Defining-likelihoods">Defining likelihoods</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Defining-posteriors">Defining posteriors</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Defining-observables">Defining observables</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Defining-predictions">Defining predictions</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Defining-steps">Defining steps</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Displaying-the-analysis-file">Displaying the analysis file</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#Running-Frequent-Tasks">Running Frequent Tasks</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#Sampling-from-a-Posterior">Sampling from a Posterior</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Finding-the-mode-of-the-posterior">Finding the mode of the posterior</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Obtaining-a-corner-plot-of-prior-parameters">Obtaining a corner plot of prior parameters</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Repeating-process-for-different-posterior">Repeating process for different posterior</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Generating-predictions">Generating predictions</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Running-frequent-tasks-reproducibly-with-steps">Running frequent tasks reproducibly with <code class="docutils literal notranslate"><span class="pre">steps</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="tasks.html">Common Tasks in Phenomenological Analyses</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reproducible-analyses.html">Setting up a fully reproducible analysis</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../physics/index.html">Physics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently Asked Questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/index.html">Reference Manual</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">EOS</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">User Guide</a></li>
+      <li class="breadcrumb-item active">Analysis Organisation</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+  
+           <div itemprop="articleBody">
+             
+  <section id="Analysis-Organisation">
+<h1>Analysis Organisation<a class="headerlink" href="#Analysis-Organisation" title="Link to this heading"></a></h1>
+<p>This notebook illustrates how to organise your analysis or analyses. This presentation is based on the physical example of the analysis of <span class="math notranslate nohighlight">\(b \to u \ell \nu\)</span> exclusive decays. The analysis properties are encoded in a companion file named <code class="docutils literal notranslate"><span class="pre">b-to-u-l-nu.yaml</span></code>, which fully describes a number of individual priors and likelihoods. These objects serve as the building blocks to construct individual posteriors, which are then available for the overall analysis.</p>
+<section id="Defining-the-Building-Blocks">
+<h2>Defining the Building Blocks<a class="headerlink" href="#Defining-the-Building-Blocks" title="Link to this heading"></a></h2>
+<p>The analysis file is loaded via <a class="reference internal" href="../reference/python.html#eos.AnalysisFile"><span class="std std-ref">eos.AnalysisFile</span></a>. In our case the file defines two posteriors <code class="docutils literal notranslate"><span class="pre">CKM-all</span></code> and <code class="docutils literal notranslate"><span class="pre">WET-all</span></code>, and a few priors and likelihoods, which are used to define the two posteriors. The file format is YAML.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[1]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">eos</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">IPython.display</span><span class="w"> </span><span class="kn">import</span> <span class="n">Markdown</span> <span class="k">as</span> <span class="n">md</span>
+
+<span class="n">af</span> <span class="o">=</span> <span class="n">eos</span><span class="o">.</span><span class="n">AnalysisFile</span><span class="p">(</span><span class="s1">'./b-to-u-l-nu.yaml'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+Inserting custom observables ...
+Inserted observable: B-&gt;pilnu::R_pi_e
+... finished inserting 1 custom observables
+Declaring custom parameters ...
+Declared parameter: ublnul::Re{cVL}
+Created parameter alias: ubenue::Re{cVL} -&gt; ublnul::Re{cVL}
+Created parameter alias: ubmunumu::Re{cVL} -&gt; ublnul::Re{cVL}
+Created parameter alias: ubtaunutau::Re{cVL} -&gt; ublnul::Re{cVL}
+Declared parameter: ublnul::Re{cVR}
+Created parameter alias: ubenue::Re{cVR} -&gt; ublnul::Re{cVR}
+Created parameter alias: ubmunumu::Re{cVR} -&gt; ublnul::Re{cVR}
+Created parameter alias: ubtaunutau::Re{cVR} -&gt; ublnul::Re{cVR}
+... finished declaring 2 custom parameters
+</pre></div></div>
+</div>
+<section id="Defining-parameters">
+<h3>Defining parameters<a class="headerlink" href="#Defining-parameters" title="Link to this heading"></a></h3>
+<p>The parametrization in EOS strives to be as specific as possible. Hence, EOS treats the Wilson coefficients as lepton flavor specific. To restore lepton flavor universality, we create a new set of lepton flavor universal parameters and alias the existing parameters for the lepton specific Wilson coefficients to the new set.</p>
+<p>Looking at the <code class="docutils literal notranslate"><span class="pre">b-&gt;u</span></code> parameters available in EOS, we see that all available Wilson coefficients are lepton flavor dependent:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[2]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">display</span><span class="p">(</span><span class="n">eos</span><span class="o">.</span><span class="n">Parameters</span><span class="p">(</span><span class="n">prefix</span><span class="o">=</span><span class="s1">'ub'</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s1">'Re</span><span class="si">{cVL}</span><span class="s1">'</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area rendered_html docutils container">
+        <table>
+            <colgroup>
+                <col width="25%" id="qn"      style="min-width: 200px">
+                <col width="20%" id="symbol"  style="min-width: 200px">
+                <col width="5%"  id="unit"    style="min-width:  50px">
+                <col width="10%" id="value"   style="min-width: 100px">
+            </colgroup>
+            <thead>
+                <tr>
+                    <th>qualified name</th>
+                    <th>symbol</th>
+                    <th>unit</th>
+                    <th>value</th>
+                </tr>
+            </thead>
+
+              <tr><th style="text-align:left" colspan=4><big>Standard Model and Effective Field Theory Parameters</big></th></tr>
+                    <tr><th style="text-align:left" colspan=4>\bar{u}b\bar{\ell}\nu WET Parameters</th></tr>
+                    <tr><td style="text-align:left" colspan=4>The list of parameters describing the Wilson coefficients of \bar{u}b\bar{\ell}\nu operators in the effective Lagrangian
+\begin{equation}
+  \mathcal{H}^{\bar{u}b\bar{\ell}\nu}_\mathrm{eff}
+  = \frac{4 G_F}{\sqrt{2}} V_{ub} \sum_i \mathcal{C}^{\bar{u}b\bar{\ell}\nu}_i \mathcal{O}^{\bar{u}b\bar{\ell}\nu}_i\,.
+\end{equation}
+The operators read:
+\begin{align}
+  \mathcal{O}_{V_{L(R)}} & = [\bar{u} \gamma^\mu P_{L(R)} b]\, [\bar{\ell} \gamma_\mu P_L \nu_\ell]\\
+  \mathcal{O}_{S_{L(R)}} & = [\bar{u} P_{L(R)} b]\, [\bar{\ell} P_L \nu_\ell]\\
+  \mathcal{O}_{T}        & = [\bar{u} \sigma^{\mu\nu} b]\, [\bar{\ell} \sigma_{\mu\nu} P_L \nu_\ell]
+\end{align}
+</td></tr>
+                        <tbody>
+                            <tr>
+                                <th><tt style="color:grey">ubenue::Re{cVL}</tt></th>
+                                <td style="text-align:left">\mathrm{Re}\, \mathcal{C}^{\bar{u}b\bar{e}\nu_e}_{V_L}</td>
+                                <td style="text-align:left">&mdash;</td>
+                                <td style="text-align:right">1.0</td>
+                            </tr>
+                        </tbody>
+                        <tbody>
+                            <tr>
+                                <th><tt style="color:grey">ubmunumu::Re{cVL}</tt></th>
+                                <td style="text-align:left">\mathrm{Re}\, \mathcal{C}^{\bar{u}b\bar{\mu}\nu_\mu}_{V_L}</td>
+                                <td style="text-align:left">&mdash;</td>
+                                <td style="text-align:right">1.0</td>
+                            </tr>
+                        </tbody>
+                        <tbody>
+                            <tr>
+                                <th><tt style="color:grey">ubtaunutau::Re{cVL}</tt></th>
+                                <td style="text-align:left">\mathrm{Re}\, \mathcal{C}^{\bar{u}b\bar{\tau}\nu_\tau}_{V_L}</td>
+                                <td style="text-align:left">&mdash;</td>
+                                <td style="text-align:right">1.0</td>
+                            </tr>
+                        </tbody>
+            </table></div>
+</div>
+<p>Here we show how to define a new parameter which is an alias to all three lepton flavor dependent left-handed vector Wilson coefficients:</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">parameters</span><span class="p">:</span>
+<span class="w">  </span><span class="s">'ublnul::Re{cVL}'</span><span class="w"> </span><span class="p p-Indicator">:</span>
+<span class="w">      </span><span class="nt">alias_of</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="w"> </span><span class="s">'ubenue::Re{cVL}'</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">'ubmunumu::Re{cVL}'</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">'ubtaunutau::Re{cVL}'</span><span class="w"> </span><span class="p p-Indicator">]</span>
+<span class="w">      </span><span class="nt">central</span><span class="p">:</span><span class="w">   </span><span class="l l-Scalar l-Scalar-Plain">1.0</span>
+<span class="w">      </span><span class="nt">min</span><span class="p">:</span><span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">-2.0</span>
+<span class="w">      </span><span class="nt">max</span><span class="p">:</span><span class="w">       </span><span class="l l-Scalar l-Scalar-Plain">2.0</span>
+<span class="w">      </span><span class="nt">unit</span><span class="p">:</span><span class="w">     </span><span class="s">'1'</span>
+<span class="w">      </span><span class="nt">latex</span><span class="p">:</span><span class="w">    </span><span class="s">'\mathrm{Re}\,</span><span class="nv"> </span><span class="s">\mathcal{C}^{\bar{u}b\bar{\nu}_\ell\ell}_{V_L}'</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">...</span>
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">alias_of</span></code> key is a list of existing EOS parameters (by qualified name). In the <code class="docutils literal notranslate"><span class="pre">b-to-u-l-nu.yaml</span></code> analysis file we similarly do so for scalar and tensor Wilson coefficients.</p>
+</section>
+<section id="Defining-priors">
+<h3>Defining priors<a class="headerlink" href="#Defining-priors" title="Link to this heading"></a></h3>
+<p>All priors are contained within a list associated with the top-level key <code class="docutils literal notranslate"><span class="pre">priors</span></code>. In the example, the <code class="docutils literal notranslate"><span class="pre">WET</span></code> prior is defined as follows:</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">priors</span><span class="p">:</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">...</span>
+<span class="w">    </span><span class="l l-Scalar l-Scalar-Plain">- name</span><span class="p p-Indicator">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">WET</span>
+<span class="w">    </span><span class="l l-Scalar l-Scalar-Plain">descriptions</span><span class="p p-Indicator">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="w"> </span><span class="s">'parameter'</span><span class="p p-Indicator">:</span><span class="w"> </span><span class="s">'ublnul::Re{cVL}'</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">'min'</span><span class="p p-Indicator">:</span><span class="w">  </span><span class="nv">0.9</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">'max'</span><span class="p p-Indicator">:</span><span class="w"> </span><span class="nv">1.2</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">'type'</span><span class="p p-Indicator">:</span><span class="w"> </span><span class="s">'uniform'</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">...</span>
+</pre></div>
+</div>
+<p>The definition associates a list of all parameters varied as part of this prior with the key <code class="docutils literal notranslate"><span class="pre">descriptions</span></code>. Each element of the list is a dictionary representing a single parameter. It provides the parameter’s full name as <code class="docutils literal notranslate"><span class="pre">parameter</span></code>, lists the <code class="docutils literal notranslate"><span class="pre">min</span></code>/<code class="docutils literal notranslate"><span class="pre">max</span></code> interval, and specifies the <code class="docutils literal notranslate"><span class="pre">type</span></code> of prior distribution. This format reflects the expectations of the <code class="docutils literal notranslate"><span class="pre">prior</span></code> keyword argument of <a class="reference internal" href="../reference/python.html#eos.Analysis"><span class="std std-ref">eos.Analysis</span></a>.</p>
+<p>In addition to the <code class="docutils literal notranslate"><span class="pre">descriptions</span></code> key one can also pass manual constraints via the <code class="docutils literal notranslate"><span class="pre">manual_constraints</span></code> key or <code class="docutils literal notranslate"><span class="pre">pyhf</span></code> constraints via the <code class="docutils literal notranslate"><span class="pre">pyhf</span></code> key.</p>
+</section>
+<section id="Defining-likelihoods">
+<h3>Defining likelihoods<a class="headerlink" href="#Defining-likelihoods" title="Link to this heading"></a></h3>
+<p>All likelihoods are contained within a list associated with the top-level key <code class="docutils literal notranslate"><span class="pre">likelihoods</span></code>. In the EOS convention, theoretical and experimental likelihoods should be defined separately from each other and their names prefixed with <code class="docutils literal notranslate"><span class="pre">TH-</span></code> and <code class="docutils literal notranslate"><span class="pre">EXP-</span></code>, respectively. In the example file, the <code class="docutils literal notranslate"><span class="pre">TH-pi</span></code> likelihoods is defined as follows:</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">likelihoods</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">TH-pi</span>
+<span class="w">    </span><span class="nt">constraints</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'B-&gt;pi::form-factors[f_+,f_0,f_T]@LMvD:2021A;form-factors=BCL2008-4'</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'B-&gt;pi::f_++f_0+f_T@FNAL+MILC:2015C;form-factors=BCL2008-4'</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'B-&gt;pi::f_++f_0@RBC+UKQCD:2015A;form-factors=BCL2008-4'</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">...</span>
+</pre></div>
+</div>
+<p>The definition associates a list of constraints with the key <code class="docutils literal notranslate"><span class="pre">constraints</span></code>. Each element of the list is a string referring to one of the built-in <a class="reference external" href="https://eos.github.io/doc/reference/constraints">EOS constraints</a>. This format reflects the expectations of the <code class="docutils literal notranslate"><span class="pre">constraints</span></code> keyword argument of <a class="reference internal" href="../reference/python.html#eos.Analysis"><span class="std std-ref">eos.Analysis</span></a>.</p>
+</section>
+<section id="Defining-posteriors">
+<h3>Defining posteriors<a class="headerlink" href="#Defining-posteriors" title="Link to this heading"></a></h3>
+<p>We define a posterior based on predefined likelihoods and priors within a list associated with the top-level key <code class="docutils literal notranslate"><span class="pre">posteriors</span></code> as</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">posteriors</span><span class="p">:</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">...</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">- name</span><span class="p p-Indicator">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">WET-all</span>
+<span class="w">    </span><span class="l l-Scalar l-Scalar-Plain">global_options</span><span class="p p-Indicator">:</span>
+<span class="w">      </span><span class="nt">model</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">WET</span>
+<span class="w">  </span><span class="w w-Error">  </span><span class="nt">fixed_parameters</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">CKM::abs(V_ub)</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3.67e-3</span>
+<span class="w">    </span><span class="nt">prior</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">WET</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">DC-Bu</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">FF-pi</span>
+<span class="w">    </span><span class="nt">likelihood</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">TH-pi</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">EXP-pi</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">EXP-leptonic</span>
+</pre></div>
+</div>
+<p>The specification of global options ensures that we use the <code class="docutils literal notranslate"><span class="pre">CKM</span> <span class="pre">model</span></code> for CKM matrix elements and that we focus on electrons in our final state. Using the <code class="docutils literal notranslate"><span class="pre">fixed_parameters</span></code> key we fix <span class="math notranslate nohighlight">\(|V_{ub}|\)</span> here.</p>
+<p>In the analysis file we add two posteriors, for the <code class="docutils literal notranslate"><span class="pre">CKM</span> <span class="pre">model</span></code> and the <code class="docutils literal notranslate"><span class="pre">WET</span> <span class="pre">model</span></code>. Below we sample from both posteriors.</p>
+</section>
+<section id="Defining-observables">
+<h3>Defining observables<a class="headerlink" href="#Defining-observables" title="Link to this heading"></a></h3>
+<p>By defining and using custom observables in this way, you can tailor your analysis to include specific quantities of interest and ensure that they are properly accounted for in your results. To define custom observables, one can add an entry to the <code class="docutils literal notranslate"><span class="pre">observables</span></code> part of the analysis file. Mandatory fields include the name of the observable, the <code class="docutils literal notranslate"><span class="pre">latex</span></code> expression, its <code class="docutils literal notranslate"><span class="pre">unit</span></code> and an <code class="docutils literal notranslate"><span class="pre">expression</span></code> for the observable. The <code class="docutils literal notranslate"><span class="pre">expression</span></code> is constructed as documented
+<a class="reference internal" href="../reference/defining-observables.html"><span class="doc">here</span></a>.</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">observables</span><span class="p">:</span>
+<span class="w">  </span><span class="s">"B-&gt;pilnu::R_pi_e"</span><span class="p p-Indicator">:</span>
+<span class="w">    </span><span class="nt">latex</span><span class="p">:</span><span class="w"> </span><span class="s">"R_{\\pi}"</span>
+<span class="w">    </span><span class="nt">unit</span><span class="p">:</span><span class="w"> </span><span class="s">'1'</span>
+<span class="w">    </span><span class="nt">options</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{}</span>
+<span class="w">    </span><span class="nt">expression</span><span class="p">:</span><span class="w"> </span><span class="s">"&lt;&lt;B-&gt;pilnu::BR;l=tau&gt;&gt;[q2_min=&gt;q2_tau_min]</span><span class="nv"> </span><span class="s">/</span><span class="nv"> </span><span class="s">&lt;&lt;B-&gt;pilnu::BR;l=e&gt;&gt;[q2_min=&gt;q2_e_min]"</span>
+</pre></div>
+</div>
+</section>
+<section id="Defining-predictions">
+<h3>Defining predictions<a class="headerlink" href="#Defining-predictions" title="Link to this heading"></a></h3>
+<p>To finally produce posterior predictive distributions for some observables, we can add them via the <code class="docutils literal notranslate"><span class="pre">predictions</span></code> key:</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">predictions</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">leptonic-BR-CKM</span>
+<span class="w">    </span><span class="nt">global_options</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">model</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CKM</span>
+<span class="w">    </span><span class="nt">observables</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">B_u-&gt;lnu::BR;l=e</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">B_u-&gt;lnu::BR;l=mu</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">B_u-&gt;lnu::BR;l=tau</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">...</span>
+</pre></div>
+</div>
+<p>Here we add the total branching ratio of <span class="math notranslate nohighlight">\(\bar{B} \to \ell^- \bar{\nu}\)</span> for <span class="math notranslate nohighlight">\(l=e, \mu, \tau\)</span> as prediction.</p>
+<p>Similarly, we can add a prediction for our custom observable, defined above:</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name </span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">R_pi</span>
+<span class="w">  </span><span class="nt">global_options</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">model</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">WET</span>
+<span class="w">  </span><span class="nt">observables</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">B-&gt;pilnu::R_pi_e</span>
+<span class="w">      </span><span class="nt">kinematics</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">q2_e_min</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.0e-7</span>
+<span class="w">        </span><span class="nt">q2_tau_min</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3.3</span>
+<span class="w">        </span><span class="nt">q2_max</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">25.0</span>
+</pre></div>
+</div>
+<p>If interested, the differential branching ratio <code class="docutils literal notranslate"><span class="pre">B-&gt;pilnu::dBR/dq2</span></code> is also defined in the analysis file.</p>
+</section>
+<section id="Defining-steps">
+<h3>Defining steps<a class="headerlink" href="#Defining-steps" title="Link to this heading"></a></h3>
+<p>Finally the analysis file can contain a <code class="docutils literal notranslate"><span class="pre">steps</span></code> key, which is used to define the analysis in terms of tasks, which are described below.</p>
+</section>
+<section id="Displaying-the-analysis-file">
+<h3>Displaying the analysis file<a class="headerlink" href="#Displaying-the-analysis-file" title="Link to this heading"></a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">display</span></code> command outputs the structure of the analysis file.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[3]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">display</span><span class="p">(</span><span class="n">af</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area rendered_html docutils container">
+    <table style="width: 80%">
+        <colgroup>
+            <col width="40%" style="min-width: 160px">
+            <col width="15%" style="min-width:  80px">
+            <col width="15%" style="min-width:  80px">
+            <col width="30%" style="min-width:  80px">
+        </colgroup>
+        <thead>
+            <tr>
+                <th colspan="4" style="text-align: center">PRIORS</th>
+            </tr>
+        </thead>
+
+        <thead>
+            <tr>
+                <th colspan="4" style="text-align: left">CKM</th>
+            </tr>
+            <tr>
+                <th style="text-align: center">qualified name</th>
+                <th style="text-align: center">min</th>
+                <th style="text-align: center">max</th>
+                <th style="text-align: center">type</th>
+            </tr>
+        </thead>
+        <tbody>
+
+            <tr>
+                <td style="text-align: center"><code>CKM::abs(V_ub)</code></td>
+                <td style="text-align: center">0.003</td>
+                <td style="text-align: center">0.0045</td>
+                <td style="text-align: center">uniform</td>
+            </tr>
+
+        <thead>
+            <tr>
+                <th colspan="4" style="text-align: left">WET</th>
+            </tr>
+            <tr>
+                <th style="text-align: center">qualified name</th>
+                <th style="text-align: center">min</th>
+                <th style="text-align: center">max</th>
+                <th style="text-align: center">type</th>
+            </tr>
+        </thead>
+        <tbody>
+
+            <tr>
+                <td style="text-align: center"><code>ublnul::Re{cVL}</code></td>
+                <td style="text-align: center">0.5</td>
+                <td style="text-align: center">1.5</td>
+                <td style="text-align: center">uniform</td>
+            </tr>
+
+            <tr>
+                <td style="text-align: center"><code>ublnul::Re{cVR}</code></td>
+                <td style="text-align: center">-0.5</td>
+                <td style="text-align: center">0.5</td>
+                <td style="text-align: center">uniform</td>
+            </tr>
+
+        <thead>
+            <tr>
+                <th colspan="4" style="text-align: left">DC-Bu</th>
+            </tr>
+            <tr>
+                <th style="text-align: center">qualified name</th>
+                <th style="text-align: center">min</th>
+                <th style="text-align: center">max</th>
+                <th style="text-align: center">type</th>
+            </tr>
+        </thead>
+        <tbody>
+
+            <tr>
+                <td style="text-align: center"><code>decay-constant::B_u</code></td>
+                <td style="text-align: center">None</td>
+                <td style="text-align: center">None</td>
+                <td style="text-align: center">gaussian</td>
+            </tr>
+
+        <thead>
+            <tr>
+                <th colspan="4" style="text-align: left">FF-pi</th>
+            </tr>
+            <tr>
+                <th style="text-align: center">qualified name</th>
+                <th style="text-align: center">min</th>
+                <th style="text-align: center">max</th>
+                <th style="text-align: center">type</th>
+            </tr>
+        </thead>
+        <tbody>
+
+            <tr>
+                <td style="text-align: center"><code>B->pi::f_+(0)@BCL2008</code></td>
+                <td style="text-align: center">0.21</td>
+                <td style="text-align: center">0.32</td>
+                <td style="text-align: center">uniform</td>
+            </tr>
+
+            <tr>
+                <td style="text-align: center"><code>B->pi::b_+^1@BCL2008</code></td>
+                <td style="text-align: center">-2.96</td>
+                <td style="text-align: center">-0.6</td>
+                <td style="text-align: center">uniform</td>
+            </tr>
+
+            <tr>
+                <td style="text-align: center"><code>B->pi::b_+^2@BCL2008</code></td>
+                <td style="text-align: center">-3.98</td>
+                <td style="text-align: center">4.38</td>
+                <td style="text-align: center">uniform</td>
+            </tr>
+
+            <tr>
+                <td style="text-align: center"><code>B->pi::b_+^3@BCL2008</code></td>
+                <td style="text-align: center">-18.3</td>
+                <td style="text-align: center">9.27</td>
+                <td style="text-align: center">uniform</td>
+            </tr>
+
+            <tr>
+                <td style="text-align: center"><code>B->pi::b_0^1@BCL2008</code></td>
+                <td style="text-align: center">-0.1</td>
+                <td style="text-align: center">1.35</td>
+                <td style="text-align: center">uniform</td>
+            </tr>
+
+            <tr>
+                <td style="text-align: center"><code>B->pi::b_0^2@BCL2008</code></td>
+                <td style="text-align: center">-2.08</td>
+                <td style="text-align: center">4.65</td>
+                <td style="text-align: center">uniform</td>
+            </tr>
+
+            <tr>
+                <td style="text-align: center"><code>B->pi::b_0^3@BCL2008</code></td>
+                <td style="text-align: center">-4.73</td>
+                <td style="text-align: center">9.07</td>
+                <td style="text-align: center">uniform</td>
+            </tr>
+
+            <tr>
+                <td style="text-align: center"><code>B->pi::b_0^4@BCL2008</code></td>
+                <td style="text-align: center">-60.0</td>
+                <td style="text-align: center">38.0</td>
+                <td style="text-align: center">uniform</td>
+            </tr>
+
+            <tr>
+                <td style="text-align: center"><code>B->pi::f_T(0)@BCL2008</code></td>
+                <td style="text-align: center">0.18</td>
+                <td style="text-align: center">0.32</td>
+                <td style="text-align: center">uniform</td>
+            </tr>
+
+            <tr>
+                <td style="text-align: center"><code>B->pi::b_T^1@BCL2008</code></td>
+                <td style="text-align: center">-3.91</td>
+                <td style="text-align: center">-0.33</td>
+                <td style="text-align: center">uniform</td>
+            </tr>
+
+            <tr>
+                <td style="text-align: center"><code>B->pi::b_T^2@BCL2008</code></td>
+                <td style="text-align: center">-4.32</td>
+                <td style="text-align: center">2.0</td>
+                <td style="text-align: center">uniform</td>
+            </tr>
+
+            <tr>
+                <td style="text-align: center"><code>B->pi::b_T^3@BCL2008</code></td>
+                <td style="text-align: center">-7.39</td>
+                <td style="text-align: center">10.6</td>
+                <td style="text-align: center">uniform</td>
+            </tr>
+
+    </tbody>
+    </table>
+    <br>
+    <table style="width: 80%">
+    <thead>
+        <tr>
+            <th style="text-align: center">LIKELIHOODS</th>
+        </tr>
+    </thead>
+
+        <thead>
+            <tr>
+                <th style="text-align: left">TH-pi</th>
+            </tr>
+        </thead>
+        <tbody>
+
+            <tr>
+                <td style="text-align: left"><code>B->pi::form-factors[f_+,f_0,f_T]@LMvD:2021A;form-factors=BCL2008-4</code></td>
+            </tr>
+
+            <tr>
+                <td style="text-align: left"><code>B->pi::f_++f_0+f_T@FNAL+MILC:2015C;form-factors=BCL2008-4</code></td>
+            </tr>
+
+            <tr>
+                <td style="text-align: left"><code>B->pi::f_++f_0@RBC+UKQCD:2015A;form-factors=BCL2008-4</code></td>
+            </tr>
+
+        <thead>
+            <tr>
+                <th style="text-align: left">EXP-pi</th>
+            </tr>
+        </thead>
+        <tbody>
+
+            <tr>
+                <td style="text-align: left"><code>B^0->pi^-l^+nu::BR@HFLAV:2019A;form-factors=BCL2008-4</code></td>
+            </tr>
+
+        <thead>
+            <tr>
+                <th style="text-align: left">EXP-leptonic</th>
+            </tr>
+        </thead>
+        <tbody>
+
+            <tr>
+                <td style="text-align: left"><code>B^+->tau^+nu::BR@Belle:2014A;form-factors=BCL2008-4</code></td>
+            </tr>
+
+    </tbody>
+    </table>
+    <br>
+    <table style="width: 80%">
+    <colgroup>
+        <col width="25%" id="priors"            style="min-width: 100px">
+        <col width="25%" id="likelihoods"       style="min-width: 100px">
+        <col width="25%" id="global_options"    style="min-width: 100px">
+        <col width="25%" id="fixed_parameters"  style="min-width: 100px">
+    </colgroup>
+    <thead>
+        <tr>
+            <th colspan="4" style="text-align: center">POSTERIORS</th>
+        </tr>
+    </thead>
+
+        <thead>
+            <tr>
+                <th colspan="4" style="text-align: left">CKM-all</th>
+            </tr>
+            <tr>
+                <th style="text-align: center">priors</th>
+                <th style="text-align: center">likelihoods</th>
+                <th style="text-align: center">global options</th>
+                <th style="text-align: center">fixed parameters</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td style="text-align: center">CKM, DC-Bu, FF-pi</td>
+                <td style="text-align: center">TH-pi, EXP-pi, EXP-leptonic</td>
+                <td style="text-align: center">model = CKM</td>
+                <td style="text-align: center"></td>
+            </tr>
+        </tbody>
+
+        <thead>
+            <tr>
+                <th colspan="4" style="text-align: left">WET-all</th>
+            </tr>
+            <tr>
+                <th style="text-align: center">priors</th>
+                <th style="text-align: center">likelihoods</th>
+                <th style="text-align: center">global options</th>
+                <th style="text-align: center">fixed parameters</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td style="text-align: center">WET, DC-Bu, FF-pi</td>
+                <td style="text-align: center">TH-pi, EXP-pi, EXP-leptonic</td>
+                <td style="text-align: center">model = WET</td>
+                <td style="text-align: center">CKM::abs(V_ub) = 0.00367</td>
+            </tr>
+        </tbody>
+
+        </tbody>
+        </table>
+        <br>
+        <table style="width: 80%">
+        <colgroup>
+            <col width="33%" id="observables"       style="min-width: 133px">
+            <col width="33%" id="global_options"    style="min-width: 133px">
+            <col width="33%" id="fixed_parameters"  style="min-width: 133px">
+        </colgroup>
+        <thead>
+            <tr>
+                <th colspan="3" style="text-align: center">PREDICTIONS</th>
+            </tr>
+        </thead>
+
+            <thead>
+                <tr>
+                    <th colspan="3" style="text-align: left">leptonic-BR-CKM</th>
+                </tr>
+                <tr>
+                    <th style="text-align: center">observables</th>
+                    <th style="text-align: center">global options</th>
+                    <th style="text-align: center">fixed parameters</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td style="text-align: center">B_u->lnu::BR;l=e, B_u->lnu::BR;l=mu, B_u->lnu::BR;l=tau</td>
+                    <td style="text-align: center">model = CKM</td>
+                    <td style="text-align: center"></td>
+                </tr>
+            </tbody>
+
+            <thead>
+                <tr>
+                    <th colspan="3" style="text-align: left">leptonic-BR-WET</th>
+                </tr>
+                <tr>
+                    <th style="text-align: center">observables</th>
+                    <th style="text-align: center">global options</th>
+                    <th style="text-align: center">fixed parameters</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td style="text-align: center">B_u->lnu::BR;l=e, B_u->lnu::BR;l=mu, B_u->lnu::BR;l=tau</td>
+                    <td style="text-align: center">model = WET</td>
+                    <td style="text-align: center"></td>
+                </tr>
+            </tbody>
+
+            <thead>
+                <tr>
+                    <th colspan="3" style="text-align: left">pi-dBR-CKM</th>
+                </tr>
+                <tr>
+                    <th style="text-align: center">observables</th>
+                    <th style="text-align: center">global options</th>
+                    <th style="text-align: center">fixed parameters</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td style="text-align: center">B->pilnu::dBR/dq2</td>
+                    <td style="text-align: center">model = CKM, form-factors = BCL2008</td>
+                    <td style="text-align: center"></td>
+                </tr>
+            </tbody>
+
+            <thead>
+                <tr>
+                    <th colspan="3" style="text-align: left">R_pi</th>
+                </tr>
+                <tr>
+                    <th style="text-align: center">observables</th>
+                    <th style="text-align: center">global options</th>
+                    <th style="text-align: center">fixed parameters</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td style="text-align: center">B->pilnu::R_pi_e</td>
+                    <td style="text-align: center">model = WET</td>
+                    <td style="text-align: center"></td>
+                </tr>
+            </tbody>
+
+        </tbody>
+        </table>
+        <br>
+        <table style="width: 80%">
+        <colgroup>
+            <col width="25%" style="min-width:  100px">
+            <col width="25%" style="min-width:  100px">
+            <col width="25%" style="min-width:  100px">
+            <col width="25%" style="min-width:  100px">
+        </colgroup>
+        <thead>
+            <tr>
+                <th colspan="4" style="text-align: center">OBSERVABLES</th>
+            </tr>
+        </thead>
+
+            <thead>
+                <tr>
+                    <th colspan="1" style="text-align: left">B->pilnu::R_pi_e</th>
+                    <th colspan="2" style="text-align: left">R_{\pi}</th>
+                    <th colspan="1" style="text-align: left">unit: 1</th>
+                </tr>
+                <tr>
+                    <th colspan="2" style="text-align: center">expression</th>
+                    <th colspan="2" style="text-align: center">options</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td colspan="2" style="text-align: center"><<B->pilnu::BR;l=tau>>[q2_min=>q2_tau_min] / <<B->pilnu::BR;l=e>>[q2_min=>q2_e_min]</td>
+                    <td colspan="2" style="text-align: center"></td>
+                </tr>
+            </tbody>
+
+        </tbody>
+        </table>
+        <br>
+        <table style="width: 80%">
+        <colgroup>
+            <col width="20%" style="min-width:  80px">
+            <col width="20%" style="min-width:  80px">
+            <col width="20%" style="min-width:  80px">
+            <col width="40%" style="min-width: 160px">
+        </colgroup>
+        <thead>
+            <tr>
+                <th colspan="4" style="text-align: center">PARAMETERS</th>
+            </tr>
+        </thead>
+
+            <thead>
+                <tr>
+                    <th colspan="1" style="text-align: left">ublnul::Re{cVL}</th>
+                    <th colspan="2" style="text-align: left">\mathrm{Re}\, \mathcal{C}^{\bar{u}b\bar{\nu}_\ell\ell}_{V_L}</th>
+                    <th colspan="1" style="text-align: left">unit: 1</th>
+                </tr>
+                <tr>
+                    <th style="text-align: center">central</th>
+                    <th style="text-align: center">min</th>
+                    <th style="text-align: center">max</th>
+                    <th style="text-align: center">alias</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td style="text-align: center">1.0</td>
+                    <td style="text-align: center">-2.0</td>
+                    <td style="text-align: center">2.0</td>
+                    <td style="text-align: center">ubenue::Re{cVL}, ubmunumu::Re{cVL}, ubtaunutau::Re{cVL}</td>
+                </tr>
+            </tbody>
+
+            <thead>
+                <tr>
+                    <th colspan="1" style="text-align: left">ublnul::Re{cVR}</th>
+                    <th colspan="2" style="text-align: left">\mathrm{Re}\, \mathcal{C}^{\bar{u}b\bar{\nu}_\ell\ell}_{V_R}</th>
+                    <th colspan="1" style="text-align: left">unit: 1</th>
+                </tr>
+                <tr>
+                    <th style="text-align: center">central</th>
+                    <th style="text-align: center">min</th>
+                    <th style="text-align: center">max</th>
+                    <th style="text-align: center">alias</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td style="text-align: center">0.0</td>
+                    <td style="text-align: center">-2.0</td>
+                    <td style="text-align: center">2.0</td>
+                    <td style="text-align: center">ubenue::Re{cVR}, ubmunumu::Re{cVR}, ubtaunutau::Re{cVR}</td>
+                </tr>
+            </tbody>
+
+        </tbody>
+        </table>
+        <br>
+        <table style="width: 80%">
+        <colgroup>
+            <col width="15%" style="min-width:  60px">
+            <col width="15%" style="min-width:  60px">
+            <col width="15%" style="min-width:  60px">
+            <col width="15%" style="min-width:  60px">
+            <col width="40%" style="min-width: 160px">
+        </colgroup>
+        <thead>
+            <tr>
+                <th colspan="5" style="text-align: center">STEPS</th>
+            </tr>
+        </thead>
+
+            <thead>
+                <tr>
+                    <th colspan="5" style="text-align: left">Sample from CKM-all posterior</th>
+                </tr>
+                <tr>
+                    <th rowspan="2", style="text-align: center">id</th>
+                    <th rowspan="2", style="text-align: center">depends on</th>
+                    <th rowspan="2", style="text-align: center">default arguments</th>
+                    <th colspan="2", style="text-align: center">tasks</th>
+                </tr>
+                <tr>
+                    <td style="text-align: center">name</td>
+                    <td style="text-align: center">arguments</td>
+                </tr>
+            </thead>
+            <tbody>
+
+            <tr>
+                <td rowspan="1", style="text-align: center">CKM-all.sample</td>
+                <td rowspan="1", style="text-align: center"></td>
+                <td rowspan="1", style="text-align: center"></td>
+
+                    <td style="text-align: center">sample-nested</td>
+                    <td style="text-align: center">{'posterior': 'CKM-all', 'bound': 'multi', 'nlive': 100, 'dlogz': 9.0, 'maxiter': 4000}</td>
+                </tr>
+                <tr>
+
+            </tr>
+
+            <thead>
+                <tr>
+                    <th colspan="5" style="text-align: left">Sample from WET-all posterior</th>
+                </tr>
+                <tr>
+                    <th rowspan="2", style="text-align: center">id</th>
+                    <th rowspan="2", style="text-align: center">depends on</th>
+                    <th rowspan="2", style="text-align: center">default arguments</th>
+                    <th colspan="2", style="text-align: center">tasks</th>
+                </tr>
+                <tr>
+                    <td style="text-align: center">name</td>
+                    <td style="text-align: center">arguments</td>
+                </tr>
+            </thead>
+            <tbody>
+
+            <tr>
+                <td rowspan="1", style="text-align: center">WET-all.sample</td>
+                <td rowspan="1", style="text-align: center"></td>
+                <td rowspan="1", style="text-align: center"></td>
+
+                    <td style="text-align: center">sample-nested</td>
+                    <td style="text-align: center">{'posterior': 'WET-all', 'bound': 'multi', 'nlive': 100, 'dlogz': 9.0, 'maxiter': 4000}</td>
+                </tr>
+                <tr>
+
+            </tr>
+
+            <thead>
+                <tr>
+                    <th colspan="5" style="text-align: left">Draw the corner figures</th>
+                </tr>
+                <tr>
+                    <th rowspan="2", style="text-align: center">id</th>
+                    <th rowspan="2", style="text-align: center">depends on</th>
+                    <th rowspan="2", style="text-align: center">default arguments</th>
+                    <th colspan="2", style="text-align: center">tasks</th>
+                </tr>
+                <tr>
+                    <td style="text-align: center">name</td>
+                    <td style="text-align: center">arguments</td>
+                </tr>
+            </thead>
+            <tbody>
+
+            <tr>
+                <td rowspan="2", style="text-align: center">CKM-all,WET-all.draw-figure</td>
+                <td rowspan="2", style="text-align: center">CKM-all.sample, WET-all.sample</td>
+                <td rowspan="2", style="text-align: center">draw-figure = {'format': ['pdf', 'png']}</td>
+
+                    <td style="text-align: center">draw-figure</td>
+                    <td style="text-align: center">{'figure_name': 'CKM-all-corner'}</td>
+                </tr>
+                <tr>
+
+                    <td style="text-align: center">draw-figure</td>
+                    <td style="text-align: center">{'figure_name': 'WET-all-corner'}</td>
+                </tr>
+                <tr>
+
+            </tr>
+
+            <thead>
+                <tr>
+                    <th colspan="5" style="text-align: left">Find mode of CKM-all posterior</th>
+                </tr>
+                <tr>
+                    <th rowspan="2", style="text-align: center">id</th>
+                    <th rowspan="2", style="text-align: center">depends on</th>
+                    <th rowspan="2", style="text-align: center">default arguments</th>
+                    <th colspan="2", style="text-align: center">tasks</th>
+                </tr>
+                <tr>
+                    <td style="text-align: center">name</td>
+                    <td style="text-align: center">arguments</td>
+                </tr>
+            </thead>
+            <tbody>
+
+            <tr>
+                <td rowspan="1", style="text-align: center">CKM-all.find-mode</td>
+                <td rowspan="1", style="text-align: center">CKM-all.sample</td>
+                <td rowspan="1", style="text-align: center"></td>
+
+                    <td style="text-align: center">find-mode</td>
+                    <td style="text-align: center">{'posterior': 'CKM-all', 'optimizations': 100, 'importance_samples': True}</td>
+                </tr>
+                <tr>
+
+            </tr>
+
+</table></div>
+</div>
+</section>
+</section>
+<section id="Running-Frequent-Tasks">
+<h2>Running Frequent Tasks<a class="headerlink" href="#Running-Frequent-Tasks" title="Link to this heading"></a></h2>
+<p>Most analyses that use <code class="docutils literal notranslate"><span class="pre">EOS</span></code> follow a pattern:</p>
+<ol class="arabic simple">
+<li><p>Define the priors, likelihoods, and posteriors.</p></li>
+<li><p>Sample from the posteriors.</p></li>
+<li><p>Inspect the posterior distributions for the analysis’ parameters and plot them.</p></li>
+<li><p>Produce posterior-predictive distributions, e.g., for observables that have not yet been measured or that can not yet be used as part of a likelihood.</p></li>
+</ol>
+<p>To facilitate running such analyses, <code class="docutils literal notranslate"><span class="pre">EOS</span></code> provides a number of repeated tasks within the <code class="docutils literal notranslate"><span class="pre">eos.tasks</span></code> module. All tasks follow a simple pattern: they are functions that expect an <code class="docutils literal notranslate"><span class="pre">eos.AnalysisFile</span></code> (or its name) as their first argument, and at least one posterior as their second argument. Tasks can be run from within a Jupyter notebook or using the <code class="docutils literal notranslate"><span class="pre">eos-analysis</span></code> command-line program. Tasks store intermediate and final results within a hierarchy of directories. It is recommended to
+provide <code class="docutils literal notranslate"><span class="pre">EOS</span></code> with a base directory in which these data are stored. The command-line program inspects the <code class="docutils literal notranslate"><span class="pre">EOS_BASE_DIRECTORY</span></code> environment variable for this purpose.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[4]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">BASE_DIRECTORY</span><span class="o">=</span><span class="s1">'./analysis-organisation-base'</span>
+</pre></div>
+</div>
+</div>
+<section id="Sampling-from-a-Posterior">
+<h3>Sampling from a Posterior<a class="headerlink" href="#Sampling-from-a-Posterior" title="Link to this heading"></a></h3>
+<p>Markov Chain Monte Carlo (MCMC), as discussed in the previous examples, provides reasonable access to posterior samples for many low-dimensional parameter spaces. However, for high-dimensional parameter space or in the presence of multiple (local) modes of the posterior, other methods perform better. <code class="docutils literal notranslate"><span class="pre">EOS</span></code> provides the <code class="docutils literal notranslate"><span class="pre">sample_nested</span></code> tasks, which uses the <code class="docutils literal notranslate"><span class="pre">dynesty</span></code> software to sample the posterior and compute its evidence using dynamic nested sampling.</p>
+<p>Inputs to this sampling algorithm are</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">nlive</span></code>: the number of live points;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">dlogz</span></code>: the maximal value for the remaining evidence;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">maxiter</span></code>: the maximal number of iterations; and</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">bound</span></code>: the method to generate new live points.</p></li>
+</ul>
+<p>For detailed information, see the <code class="docutils literal notranslate"><span class="pre">EOS</span></code> API and the <code class="docutils literal notranslate"><span class="pre">dynesty</span></code> documentation.</p>
+<p>First, we sample from the <code class="docutils literal notranslate"><span class="pre">CKM</span> <span class="pre">model</span></code>. The task is then run as follows:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[5]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">eos</span><span class="o">.</span><span class="n">tasks</span><span class="o">.</span><span class="n">sample_nested</span><span class="p">(</span><span class="n">af</span><span class="p">,</span> <span class="s1">'CKM-all'</span><span class="p">,</span> <span class="n">base_directory</span><span class="o">=</span><span class="n">BASE_DIRECTORY</span><span class="p">,</span> <span class="n">bound</span><span class="o">=</span><span class="s1">'multi'</span><span class="p">,</span> <span class="n">nlive</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">dlogz</span><span class="o">=</span><span class="mf">9.0</span><span class="p">,</span> <span class="n">maxiter</span><span class="o">=</span><span class="mi">4000</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<script type="application/vnd.jupyter.widget-view+json">{"version_major": 2, "version_minor": 0, "model_id": "58b27908cc154ef5829d644a320d7bf8"}</script></div>
+</div>
+<p>Note that the above command uses an unreasonably large value for <code class="docutils literal notranslate"><span class="pre">dlogz</span></code> (9.0) and small values for <code class="docutils literal notranslate"><span class="pre">maxiter</span></code> (4000), which is only done for the sake of this example. In practice, you should use a smaller value for <code class="docutils literal notranslate"><span class="pre">dlogz</span></code> at about 1% of the log-evidence. For <code class="docutils literal notranslate"><span class="pre">maxiter</span></code>, you should use a value that is large enough to ensure that the sampler has converged. Ideally, no value for <code class="docutils literal notranslate"><span class="pre">maxiter</span></code> should be required.</p>
+<p>We can access our results using the <code class="docutils literal notranslate"><span class="pre">eos.data</span></code> module. In the results summary we get an estimate for the log-evidence as the <code class="docutils literal notranslate"><span class="pre">logz</span></code> entry.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[6]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">BASE_DIRECTORY</span><span class="p">,</span> <span class="s1">'data'</span><span class="p">,</span> <span class="s1">'CKM-all'</span><span class="p">,</span> <span class="s1">'nested'</span><span class="p">)</span>
+<span class="n">ns_results</span> <span class="o">=</span> <span class="n">eos</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">DynestyResults</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+
+<span class="c1"># Obtain dynesty results object</span>
+<span class="n">dyn_results</span> <span class="o">=</span> <span class="n">ns_results</span><span class="o">.</span><span class="n">results</span>
+<span class="c1"># this can be used, for example, for a quick summary</span>
+<span class="n">dyn_results</span><span class="o">.</span><span class="n">summary</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+Summary
+=======
+niter: 4001
+ncall: 111408
+eff(%):  3.211
+logz: 226.107 +/-  0.354
+</pre></div></div>
+</div>
+</section>
+<section id="Finding-the-mode-of-the-posterior">
+<h3>Finding the mode of the posterior<a class="headerlink" href="#Finding-the-mode-of-the-posterior" title="Link to this heading"></a></h3>
+<p>The best fit point and goodness of fit can be obtained with the <code class="docutils literal notranslate"><span class="pre">find_mode</span></code> task:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[7]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">bfp</span><span class="p">,</span> <span class="n">gof</span> <span class="o">=</span> <span class="n">eos</span><span class="o">.</span><span class="n">tasks</span><span class="o">.</span><span class="n">find_mode</span><span class="p">(</span><span class="n">analysis_file</span><span class="o">=</span><span class="n">af</span><span class="p">,</span> <span class="n">posterior</span><span class="o">=</span><span class="s1">'CKM-all'</span><span class="p">,</span> <span class="n">base_directory</span><span class="o">=</span><span class="n">BASE_DIRECTORY</span><span class="p">,</span> <span class="n">optimizations</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">importance_samples</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">display</span><span class="p">(</span><span class="n">gof</span><span class="p">)</span>
+<span class="n">bfp</span><span class="o">.</span><span class="n">point</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<script type="application/vnd.jupyter.widget-view+json">{"version_major": 2, "version_minor": 0, "model_id": "4646ad2165de4999a3a9129fc3db30ee"}</script></div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area rendered_html docutils container">
+<table>
+<tr><th>constraint</th><th>&chi;<sup>2</sup></th><th>&plusmn;&chi;</th><th>d.o.f.</th><th>local p-value</th></tr>
+<tr style=""><td><tt>B->pi::f_++f_0+f_T@FNAL+MILC:2015C</tt></td><td>3.9810</td><td>&mdash;</td><td>11</td><td>97.0470%</td></tr>
+<tr style=""><td><tt>B->pi::f_++f_0@RBC+UKQCD:2015A</tt></td><td>5.4137</td><td>&mdash;</td><td>6</td><td>49.1942%</td></tr>
+<tr style=""><td><tt>B->pi::form-factors[f_+,f_0,f_T]@LMvD:2021A</tt></td><td>8.4400</td><td>&mdash;</td><td>14</td><td>86.5170%</td></tr>
+<tr style=""><td><tt>B^+->tau^+nu::BR@Belle:2014A</tt></td><td>0.7093</td><td>+0.8422</td><td>1</td><td>39.9668%</td></tr>
+<tr style=""><td><tt>B^0->pi^-l^+nu::BR@HFLAV:2019A</tt></td><td>10.0278</td><td>&mdash;</td><td>13</td><td>69.1656%</td></tr>
+</table><br/>
+<table>
+<tr><th>total &chi;<sup>2</sup></th><td>28.5719</td></tr>
+<tr><th>total degrees of freedom</th><td>32</td></tr>
+<tr><th>p-value</th><td>64.0813%</td></tr>
+</table></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[7]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+array([ 3.78716468e-03,  1.89441328e-01,  2.47203537e-01, -2.10218650e+00,
+        1.79330200e-01, -2.76165159e+00,  4.88380972e-01,  6.66177014e-01,
+        3.44038664e+00, -3.86970373e+00,  2.45067255e-01, -2.20703147e+00,
+       -1.06921661e+00,  2.02201293e+00])
+</pre></div></div>
+</div>
+<p>By setting <code class="docutils literal notranslate"><span class="pre">importance_samples</span> <span class="pre">=</span> <span class="pre">True</span></code>, the generated samples are inspected in order to define the starting point as the one with the largest posterior density.</p>
+</section>
+<section id="Obtaining-a-corner-plot-of-prior-parameters">
+<h3>Obtaining a corner plot of prior parameters<a class="headerlink" href="#Obtaining-a-corner-plot-of-prior-parameters" title="Link to this heading"></a></h3>
+<p>Finally, we can visualize our results by drawing the <code class="docutils literal notranslate"><span class="pre">CKM-all-corner</span></code> figure declared in the analysis file:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[8]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">eos</span><span class="o">.</span><span class="n">tasks</span><span class="o">.</span><span class="n">draw_figure</span><span class="p">(</span><span class="n">analysis_file</span><span class="o">=</span><span class="n">af</span><span class="p">,</span> <span class="n">figure_name</span><span class="o">=</span><span class="s1">'CKM-all-corner'</span><span class="p">,</span> <span class="n">base_directory</span><span class="o">=</span><span class="n">BASE_DIRECTORY</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="p">[</span><span class="s1">'pdf'</span><span class="p">,</span> <span class="s1">'png'</span><span class="p">])</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<script type="application/vnd.jupyter.widget-view+json">{"version_major": 2, "version_minor": 0, "model_id": "f0b2b28715d04677a91eae58065705ed"}</script></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../_images/user-guide_analysis-organisation_26_1.png" src="../_images/user-guide_analysis-organisation_26_1.png" />
+</div>
+</div>
+</section>
+<section id="Repeating-process-for-different-posterior">
+<h3>Repeating process for different posterior<a class="headerlink" href="#Repeating-process-for-different-posterior" title="Link to this heading"></a></h3>
+<p>To repeat this process for the <code class="docutils literal notranslate"><span class="pre">WET-all</span></code> posterior, we simply specify this in the task:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[9]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">af</span> <span class="o">=</span> <span class="n">eos</span><span class="o">.</span><span class="n">AnalysisFile</span><span class="p">(</span><span class="s1">'./b-to-u-l-nu.yaml'</span><span class="p">)</span>
+
+<span class="n">eos</span><span class="o">.</span><span class="n">tasks</span><span class="o">.</span><span class="n">sample_nested</span><span class="p">(</span><span class="n">af</span><span class="p">,</span> <span class="s1">'WET-all'</span><span class="p">,</span> <span class="n">base_directory</span><span class="o">=</span><span class="n">BASE_DIRECTORY</span><span class="p">,</span> <span class="n">bound</span><span class="o">=</span><span class="s1">'multi'</span><span class="p">,</span> <span class="n">nlive</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">dlogz</span><span class="o">=</span><span class="mf">9.0</span><span class="p">,</span> <span class="n">maxiter</span><span class="o">=</span><span class="mi">4000</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+Inserting custom observables ...
+[ObservableEntries.insert_or_assign] Entry for observable B-&gt;pilnu::R_pi_e has been replaced.
+Inserted observable: B-&gt;pilnu::R_pi_e
+... finished inserting 1 custom observables
+Declaring custom parameters ...
+Declared parameter: ublnul::Re{cVL}
+Created parameter alias: ubenue::Re{cVL} -&gt; ublnul::Re{cVL}
+Created parameter alias: ubmunumu::Re{cVL} -&gt; ublnul::Re{cVL}
+Created parameter alias: ubtaunutau::Re{cVL} -&gt; ublnul::Re{cVL}
+Declared parameter: ublnul::Re{cVR}
+Created parameter alias: ubenue::Re{cVR} -&gt; ublnul::Re{cVR}
+Created parameter alias: ubmunumu::Re{cVR} -&gt; ublnul::Re{cVR}
+Created parameter alias: ubtaunutau::Re{cVR} -&gt; ublnul::Re{cVR}
+... finished declaring 2 custom parameters
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<script type="application/vnd.jupyter.widget-view+json">{"version_major": 2, "version_minor": 0, "model_id": "c423fb01590d4c7383e6be262292b922"}</script></div>
+</div>
+<p>We can access our results using the <code class="docutils literal notranslate"><span class="pre">eos.data</span></code> module, as above:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[10]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">BASE_DIRECTORY</span><span class="p">,</span> <span class="s1">'data'</span><span class="p">,</span> <span class="s1">'WET-all'</span><span class="p">,</span> <span class="s1">'nested'</span><span class="p">)</span>
+<span class="n">ns_results</span> <span class="o">=</span> <span class="n">eos</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">DynestyResults</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+
+<span class="c1"># Obtain dynesty results object</span>
+<span class="n">dyn_results</span> <span class="o">=</span> <span class="n">ns_results</span><span class="o">.</span><span class="n">results</span>
+<span class="c1"># this can be used, for example, for a quick summary</span>
+<span class="n">dyn_results</span><span class="o">.</span><span class="n">summary</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+Summary
+=======
+niter: 4001
+ncall: 118050
+eff(%):  3.120
+logz: 223.696 +/-  0.399
+</pre></div></div>
+</div>
+<p>We can plot only part of the posterior by listing the parameters of interest in the figure’s <code class="docutils literal notranslate"><span class="pre">variables</span></code> key. The <code class="docutils literal notranslate"><span class="pre">WET-all-corner</span></code> figure does so, and shows a marginal posterior for the Wilson coefficients alone.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[11]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">eos</span><span class="o">.</span><span class="n">tasks</span><span class="o">.</span><span class="n">draw_figure</span><span class="p">(</span><span class="n">analysis_file</span><span class="o">=</span><span class="n">af</span><span class="p">,</span> <span class="n">figure_name</span><span class="o">=</span><span class="s1">'WET-all-corner'</span><span class="p">,</span> <span class="n">base_directory</span><span class="o">=</span><span class="n">BASE_DIRECTORY</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="p">[</span><span class="s1">'pdf'</span><span class="p">,</span> <span class="s1">'png'</span><span class="p">])</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<script type="application/vnd.jupyter.widget-view+json">{"version_major": 2, "version_minor": 0, "model_id": "2fc188562f7f4cabb4d5d709c0bb2d24"}</script></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../_images/user-guide_analysis-organisation_32_1.png" src="../_images/user-guide_analysis-organisation_32_1.png" />
+</div>
+</div>
+</section>
+<section id="Generating-predictions">
+<h3>Generating predictions<a class="headerlink" href="#Generating-predictions" title="Link to this heading"></a></h3>
+<p>We can also generate posterior-predictive samples. Here we produce samples for the branching ratio of the leptonic decay <span class="math notranslate nohighlight">\(\bar{B} \to \ell^- \bar{\nu}\)</span>:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[12]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">eos</span><span class="o">.</span><span class="n">tasks</span><span class="o">.</span><span class="n">predict_observables</span><span class="p">(</span>
+    <span class="n">analysis_file</span><span class="o">=</span><span class="n">af</span><span class="p">,</span> <span class="n">posterior</span><span class="o">=</span><span class="s1">'CKM-all'</span><span class="p">,</span>
+    <span class="n">prediction</span><span class="o">=</span><span class="s1">'leptonic-BR-CKM'</span><span class="p">,</span>
+    <span class="n">base_directory</span><span class="o">=</span><span class="n">BASE_DIRECTORY</span>
+    <span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<script type="application/vnd.jupyter.widget-view+json">{"version_major": 2, "version_minor": 0, "model_id": "b28004532a044ae587813b2e99c51d19"}</script></div>
+</div>
+<p>These samples can be analyzed as described in the <a class="reference internal" href="inference.html"><span class="doc">inference</span></a> notebook, e.g. with:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[13]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">predictions</span> <span class="o">=</span> <span class="n">eos</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">Prediction</span><span class="p">(</span><span class="s1">'./analysis-organisation-base/data/CKM-all/pred-leptonic-BR-CKM'</span><span class="p">)</span>
+<span class="n">lo</span><span class="p">,</span> <span class="n">mi</span><span class="p">,</span> <span class="n">up</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">quantile</span><span class="p">(</span>
+        <span class="n">predictions</span><span class="o">.</span><span class="n">samples</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="c1"># Here 0 gives access to the prediction with the option l = e</span>
+        <span class="p">[</span><span class="mf">0.15865</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.84135</span><span class="p">],</span>
+        <span class="n">weights</span><span class="o">=</span><span class="n">predictions</span><span class="o">.</span><span class="n">weights</span><span class="p">,</span>
+        <span class="n">method</span><span class="o">=</span><span class="s1">'inverted_cdf'</span>
+        <span class="p">)</span>
+
+<span class="n">md</span><span class="p">(</span><span class="sa">f</span><span class="s2">"""$</span><span class="se">\\</span><span class="s2">mathcal</span><span class="se">{{</span><span class="s2">B</span><span class="se">}}</span><span class="s2">(</span><span class="se">\\</span><span class="s2">bar</span><span class="se">{{</span><span class="s2">B</span><span class="se">}}</span><span class="s2"> </span><span class="se">\\</span><span class="s2">to e^- </span><span class="se">\\</span><span class="s2">bar</span><span class="se">{{\\</span><span class="s2">nu</span><span class="se">}}</span><span class="s2">_e) = </span><span class="se">\</span>
+<span class="s2">        </span><span class="si">{</span><span class="mi">10</span><span class="o">**</span><span class="mi">12</span><span class="o">*</span><span class="n">mi</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> ^ </span><span class="se">{{</span><span class="s2">+</span><span class="si">{</span><span class="mi">10</span><span class="o">**</span><span class="mi">12</span><span class="o">*</span><span class="p">(</span><span class="n">up</span><span class="o">-</span><span class="n">mi</span><span class="p">)</span><span class="si">:</span><span class="s2">.2f</span><span class="se">}}</span><span class="si">}</span><span class="s2"> _ </span><span class="se">{{</span><span class="si">{</span><span class="mi">10</span><span class="o">**</span><span class="mi">12</span><span class="o">*</span><span class="p">(</span><span class="n">lo</span><span class="o">-</span><span class="n">mi</span><span class="p">)</span><span class="si">:</span><span class="s2">.2f</span><span class="se">}}</span><span class="si">}</span><span class="s2"> </span><span class="se">\\</span><span class="s2">times 10^</span><span class="se">{{</span><span class="s2">-12</span><span class="se">}}</span><span class="s2">$</span>
+<span class="s2">        (from a naive sampling)"""</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[13]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<p><span class="math notranslate nohighlight">\(\mathcal{B}(\bar{B} \to e^- \bar{\nu}_e) =         9.84 ^ {+0.83} _ {-0.78} \times 10^{-12}\)</span> (from a naive sampling)</p>
+</div>
+</div>
+<p>Similarly, for the <code class="docutils literal notranslate"><span class="pre">WET-all</span></code> posterior:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[14]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">eos</span><span class="o">.</span><span class="n">tasks</span><span class="o">.</span><span class="n">predict_observables</span><span class="p">(</span>
+    <span class="n">analysis_file</span><span class="o">=</span><span class="n">af</span><span class="p">,</span> <span class="n">posterior</span><span class="o">=</span><span class="s1">'WET-all'</span><span class="p">,</span>
+    <span class="n">prediction</span><span class="o">=</span><span class="s1">'leptonic-BR-WET'</span><span class="p">,</span>
+    <span class="n">base_directory</span><span class="o">=</span><span class="n">BASE_DIRECTORY</span>
+    <span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<script type="application/vnd.jupyter.widget-view+json">{"version_major": 2, "version_minor": 0, "model_id": "e9badb653f5a40e1bf8b06d63f8ff271"}</script></div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[15]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">predictions</span> <span class="o">=</span> <span class="n">eos</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">Prediction</span><span class="p">(</span><span class="s1">'./analysis-organisation-base/data/WET-all/pred-leptonic-BR-WET'</span><span class="p">)</span>
+<span class="n">lo</span><span class="p">,</span> <span class="n">mi</span><span class="p">,</span> <span class="n">up</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">quantile</span><span class="p">(</span>
+        <span class="n">predictions</span><span class="o">.</span><span class="n">samples</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="c1"># Here 0 gives access to the prediction with the option l = e</span>
+        <span class="p">[</span><span class="mf">0.15865</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.84135</span><span class="p">],</span>
+        <span class="n">weights</span><span class="o">=</span><span class="n">predictions</span><span class="o">.</span><span class="n">weights</span><span class="p">,</span>
+        <span class="n">method</span><span class="o">=</span><span class="s1">'inverted_cdf'</span>
+        <span class="p">)</span>
+
+<span class="n">md</span><span class="p">(</span><span class="sa">f</span><span class="s2">"""$</span><span class="se">\\</span><span class="s2">mathcal</span><span class="se">{{</span><span class="s2">B</span><span class="se">}}</span><span class="s2">(</span><span class="se">\\</span><span class="s2">bar</span><span class="se">{{</span><span class="s2">B</span><span class="se">}}</span><span class="s2"> </span><span class="se">\\</span><span class="s2">to e^- </span><span class="se">\\</span><span class="s2">bar</span><span class="se">{{\\</span><span class="s2">nu</span><span class="se">}}</span><span class="s2">_e) = </span><span class="se">\</span>
+<span class="s2">        </span><span class="si">{</span><span class="mi">10</span><span class="o">**</span><span class="mi">12</span><span class="o">*</span><span class="n">mi</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> ^ </span><span class="se">{{</span><span class="s2">+</span><span class="si">{</span><span class="mi">10</span><span class="o">**</span><span class="mi">12</span><span class="o">*</span><span class="p">(</span><span class="n">up</span><span class="o">-</span><span class="n">mi</span><span class="p">)</span><span class="si">:</span><span class="s2">.2f</span><span class="se">}}</span><span class="si">}</span><span class="s2"> _ </span><span class="se">{{</span><span class="si">{</span><span class="mi">10</span><span class="o">**</span><span class="mi">12</span><span class="o">*</span><span class="p">(</span><span class="n">lo</span><span class="o">-</span><span class="n">mi</span><span class="p">)</span><span class="si">:</span><span class="s2">.2f</span><span class="se">}}</span><span class="si">}</span><span class="s2"> </span><span class="se">\\</span><span class="s2">times 10^</span><span class="se">{{</span><span class="s2">-12</span><span class="se">}}</span><span class="s2">$</span>
+<span class="s2">        (from a naive sampling)"""</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[15]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<p><span class="math notranslate nohighlight">\(\mathcal{B}(\bar{B} \to e^- \bar{\nu}_e) =         12.39 ^ {+4.19} _ {-4.14} \times 10^{-12}\)</span> (from a naive sampling)</p>
+</div>
+</div>
+<p>Lastly, we can also make a prediction for our custom <code class="docutils literal notranslate"><span class="pre">R_pi</span></code> observable. Since this observable is constructed as the ratio of two branching ratios, which have the same functional form and parameter dependence, the uncertainties cancel almost exactly.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[16]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">eos</span><span class="o">.</span><span class="n">tasks</span><span class="o">.</span><span class="n">predict_observables</span><span class="p">(</span>
+    <span class="n">analysis_file</span><span class="o">=</span><span class="n">af</span><span class="p">,</span> <span class="n">posterior</span><span class="o">=</span><span class="s1">'CKM-all'</span><span class="p">,</span>
+    <span class="n">prediction</span><span class="o">=</span><span class="s1">'R_pi'</span><span class="p">,</span>
+    <span class="n">base_directory</span><span class="o">=</span><span class="n">BASE_DIRECTORY</span>
+    <span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<script type="application/vnd.jupyter.widget-view+json">{"version_major": 2, "version_minor": 0, "model_id": "1ccb552d90334e748a3ad125f2ea95c1"}</script></div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[17]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">predictions</span> <span class="o">=</span> <span class="n">eos</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">Prediction</span><span class="p">(</span><span class="s1">'./analysis-organisation-base/data/CKM-all/pred-R_pi'</span><span class="p">)</span>
+<span class="n">lo</span><span class="p">,</span> <span class="n">mi</span><span class="p">,</span> <span class="n">up</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">quantile</span><span class="p">(</span>
+        <span class="n">predictions</span><span class="o">.</span><span class="n">samples</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="c1"># Here 0 gives access to the prediction with the option l = e</span>
+        <span class="p">[</span><span class="mf">0.15865</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.84135</span><span class="p">],</span>
+        <span class="n">weights</span><span class="o">=</span><span class="n">predictions</span><span class="o">.</span><span class="n">weights</span><span class="p">,</span>
+        <span class="n">method</span><span class="o">=</span><span class="s1">'inverted_cdf'</span>
+        <span class="p">)</span>
+
+<span class="n">md</span><span class="p">(</span><span class="sa">f</span><span class="s2">"""$</span><span class="se">\\</span><span class="s2">mathcal</span><span class="se">{{</span><span class="s2">R</span><span class="se">}}</span><span class="s2">_</span><span class="se">\\</span><span class="s2">pi = </span><span class="se">\</span>
+<span class="s2">        </span><span class="si">{</span><span class="n">mi</span><span class="si">:</span><span class="s2">.2g</span><span class="si">}</span><span class="s2"> ^ </span><span class="se">{{</span><span class="s2">+</span><span class="si">{</span><span class="p">(</span><span class="n">up</span><span class="o">-</span><span class="n">mi</span><span class="p">)</span><span class="si">:</span><span class="s2">.2g</span><span class="se">}}</span><span class="si">}</span><span class="s2"> _ </span><span class="se">{{</span><span class="si">{</span><span class="p">(</span><span class="n">lo</span><span class="o">-</span><span class="n">mi</span><span class="p">)</span><span class="si">:</span><span class="s2">.2g</span><span class="se">}}</span><span class="si">}</span><span class="s2">$</span>
+<span class="s2">        (from a naive sampling)"""</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[17]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<p><span class="math notranslate nohighlight">\(\mathcal{R}_\pi =         0.77 ^ {+0} _ {-1.1e-16}\)</span> (from a naive sampling)</p>
+</div>
+</div>
+</section>
+<section id="Running-frequent-tasks-reproducibly-with-steps">
+<h3>Running frequent tasks reproducibly with <code class="docutils literal notranslate"><span class="pre">steps</span></code><a class="headerlink" href="#Running-frequent-tasks-reproducibly-with-steps" title="Link to this heading"></a></h3>
+<p>All these tasks can be fully described (and hence made automatic) through the <code class="docutils literal notranslate"><span class="pre">steps</span></code> key in the analysis file, and this is the subject of the <a class="reference internal" href="reproducible-analyses.html"><span class="doc">next section</span></a>.</p>
+<p>In order to record the information needed to run a nested sampling task reproducibly for a certain posterior, the <code class="docutils literal notranslate"><span class="pre">steps</span></code> key can be called:</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">steps</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="s">'Sample</span><span class="nv"> </span><span class="s">from</span><span class="nv"> </span><span class="s">CKM-all</span><span class="nv"> </span><span class="s">posterior'</span>
+<span class="w">    </span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="s">'CKM-all.sample'</span>
+<span class="w">    </span><span class="nt">tasks</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">task</span><span class="p">:</span><span class="w"> </span><span class="s">'sample-nested'</span>
+<span class="w">        </span><span class="nt">arguments</span><span class="p">:</span>
+<span class="w">          </span><span class="nt">posterior</span><span class="p">:</span><span class="w"> </span><span class="s">'CKM-all'</span>
+<span class="w">          </span><span class="nt">bound</span><span class="p">:</span><span class="w"> </span><span class="s">'multi'</span>
+<span class="w">          </span><span class="nt">nlive</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">100</span>
+<span class="w">          </span><span class="nt">dlogz</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">9.0</span>
+<span class="w">          </span><span class="nt">maxiter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">4000</span>
+</pre></div>
+</div>
+<p>This can be run by specifying the step <code class="docutils literal notranslate"><span class="pre">id</span></code>:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[18]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">eos</span><span class="o">.</span><span class="n">tasks</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">analysis_file</span><span class="o">=</span><span class="n">af</span><span class="p">,</span> <span class="nb">id</span><span class="o">=</span><span class="s1">'CKM-all.sample'</span><span class="p">,</span><span class="n">base_directory</span><span class="o">=</span><span class="n">BASE_DIRECTORY</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<script type="application/vnd.jupyter.widget-view+json">{"version_major": 2, "version_minor": 0, "model_id": "8c3abb13c3864611a19fe4513e1d84f1"}</script></div>
+</div>
+<p>Additionally, <code class="docutils literal notranslate"><span class="pre">steps</span></code> tasks may be run with dependencies on previous tasks:</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">steps</span><span class="p">:</span>
+<span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">...</span>
+</pre></div>
+</div>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="s">'Find</span><span class="nv"> </span><span class="s">mode</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">CKM-all</span><span class="nv"> </span><span class="s">posterior'</span>
+<span class="w">  </span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="s">'CKM-all.find-mode'</span>
+<span class="w">  </span><span class="nt">depends_on</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">'CKM-all.sample'</span><span class="p p-Indicator">]</span>
+<span class="w">  </span><span class="nt">tasks</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">task</span><span class="p">:</span><span class="w"> </span><span class="s">'find-mode'</span>
+<span class="w">      </span><span class="nt">arguments</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">posterior</span><span class="p">:</span><span class="w"> </span><span class="s">'CKM-all'</span>
+<span class="w">        </span><span class="nt">optimizations</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">100</span>
+<span class="w">        </span><span class="nt">importance_samples</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">True</span>
+</pre></div>
+</div>
+<script type="application/vnd.jupyter.widget-state+json">
+{"state": {"e024042e6815432196cb77891ee304c9": {"model_name": "LayoutModel", "model_module": "@jupyter-widgets/base", "model_module_version": "2.0.0", "state": {"_model_module": "@jupyter-widgets/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": null, "border_left": null, "border_right": null, "border_top": null, "bottom": null, "display": null, "flex": null, "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": "200px", "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": "auto", "padding": null, "right": null, "top": null, "visibility": null, "width": null}}, "13785f4964a543c0b25a8950fd2c2e60": {"model_name": "OutputModel", "model_module": "@jupyter-widgets/output", "model_module_version": "1.0.0", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets/output", "_model_module_version": "1.0.0", "_model_name": "OutputModel", "_view_count": null, "_view_module": "@jupyter-widgets/output", "_view_module_version": "1.0.0", "_view_name": "OutputView", "layout": "IPY_MODEL_e024042e6815432196cb77891ee304c9", "msg_id": "", "outputs": [{"output_type": "stream", "name": "stderr", "text": "Beginning sampling...\nCreating analysis with 14 priors, 5 EOS-wide constraints, 1 global options, 0 manually-entered constraints and 0 fixed parameters.\nlikelihood probably depends on 61 parameter(s) that do not appear in the prior; check prior?\niteration 3264 | batch: 2 | bound: 0 | nc: 34 | ncall: 99550 | eff(%):  3.279 | loglstar: 244.116 < 244.318 < 247.369 | logz: 226.081 +/-  0.451 | stop: 10.778\n/opt/venv/lib/python3.14/site-packages/dynesty/sampler.py:1081: UserWarning: The sampling was stopped short due to maxiter/maxcall limit the delta(log(z)) criterion is not achieved; posterior may be poorly sampled\n  warnings.warn('The sampling was stopped short due to'\n...finished!\nFinished sampling with 4001 samples (effective sample size 1815) and evidence estimate 226.11 +/- 0.35\n"}], "tabbable": null, "tooltip": null}}, "01aa4bf1baae4273bfecfcf17f0008b1": {"model_name": "LayoutModel", "model_module": "@jupyter-widgets/base", "model_module_version": "2.0.0", "state": {"_model_module": "@jupyter-widgets/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": null, "border_left": null, "border_right": null, "border_top": null, "bottom": null, "display": null, "flex": null, "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": null, "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": null, "padding": null, "right": null, "top": null, "visibility": null, "width": null}}, "58b27908cc154ef5829d644a320d7bf8": {"model_name": "AccordionModel", "model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "AccordionModel", "_view_count": null, "_view_module": "@jupyter-widgets/controls", "_view_module_version": "2.0.0", "_view_name": "AccordionView", "box_style": "", "children": ["IPY_MODEL_13785f4964a543c0b25a8950fd2c2e60"], "layout": "IPY_MODEL_01aa4bf1baae4273bfecfcf17f0008b1", "selected_index": null, "tabbable": null, "titles": ["data/CKM-all/nested"], "tooltip": null}}, "69e317e3bf064a87b473dc132cdb6ca1": {"model_name": "LayoutModel", "model_module": "@jupyter-widgets/base", "model_module_version": "2.0.0", "state": {"_model_module": "@jupyter-widgets/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": null, "border_left": null, "border_right": null, "border_top": null, "bottom": null, "display": null, "flex": null, "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": "200px", "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": "auto", "padding": null, "right": null, "top": null, "visibility": null, "width": null}}, "0659ffaab90c49308207292cb8c8f1d7": {"model_name": "OutputModel", "model_module": "@jupyter-widgets/output", "model_module_version": "1.0.0", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets/output", "_model_module_version": "1.0.0", "_model_name": "OutputModel", "_view_count": null, "_view_module": "@jupyter-widgets/output", "_view_module_version": "1.0.0", "_view_name": "OutputView", "layout": "IPY_MODEL_69e317e3bf064a87b473dc132cdb6ca1", "msg_id": "", "outputs": [{"output_type": "stream", "name": "stderr", "text": "Creating analysis with 14 priors, 5 EOS-wide constraints, 1 global options, 0 manually-entered constraints and 0 fixed parameters.\nlikelihood probably depends on 61 parameter(s) that do not appear in the prior; check prior?\nBeginning minimization in 100 points\nUsing a starting point based on the existing importance samples\nUsing starting point [ 0.003683, 0.1881, 0.261, -2.056, 0.5039, -1.888, 0.4967, 0.4378, 4.037, 1.429, 0.2434, -2.371, -0.3169, 2.437 ]\nOptimization goal achieved after 614 function evaluations\nFirst optimization finished\nOptimization goal achieved after 400 function evaluations\nOptimization goal achieved after 271 function evaluations\nOptimization goal achieved after 335 function evaluations\nOptimization goal achieved after 143 function evaluations\nOptimization goal achieved after 133 function evaluations\nOptimization goal achieved after 293 function evaluations\nOptimization goal achieved after 335 function evaluations\nOptimization goal achieved after 180 function evaluations\nOptimization goal achieved after 228 function evaluations\nOptimization goal achieved after 260 function evaluations\nOptimization goal achieved after 227 function evaluations\nOptimization goal achieved after 292 function evaluations\nOptimization goal achieved after 304 function evaluations\nOptimization goal achieved after 189 function evaluations\nOptimization goal achieved after 246 function evaluations\nOptimization goal achieved after 246 function evaluations\nOptimization goal achieved after 275 function evaluations\nOptimization goal achieved after 324 function evaluations\nOptimization goal achieved after 210 function evaluations\nOptimization goal achieved after 306 function evaluations\nOptimization goal achieved after 240 function evaluations\nOptimization goal achieved after 359 function evaluations\nOptimization goal achieved after 297 function evaluations\nOptimization goal achieved after 230 function evaluations\nOptimization goal achieved after 421 function evaluations\nOptimization goal achieved after 315 function evaluations\nOptimization goal achieved after 253 function evaluations\nOptimization goal achieved after 378 function evaluations\nOptimization goal achieved after 347 function evaluations\nOptimization goal achieved after 119 function evaluations\nOptimization goal achieved after 353 function evaluations\nOptimization goal achieved after 266 function evaluations\nOptimization goal achieved after 307 function evaluations\nOptimization goal achieved after 117 function evaluations\nOptimization goal achieved after 327 function evaluations\nOptimization goal achieved after 226 function evaluations\nOptimization goal achieved after 329 function evaluations\nOptimization goal achieved after 138 function evaluations\nOptimization goal achieved after 176 function evaluations\nOptimization goal achieved after 271 function evaluations\nOptimization goal achieved after 140 function evaluations\nOptimization goal achieved after 243 function evaluations\nOptimization goal achieved after 298 function evaluations\nOptimization goal achieved after 339 function evaluations\nOptimization goal achieved after 376 function evaluations\nOptimization goal achieved after 115 function evaluations\nOptimization goal achieved after 259 function evaluations\nOptimization goal achieved after 272 function evaluations\nOptimization goal achieved after 156 function evaluations\nOptimization goal achieved after 157 function evaluations\nOptimization goal achieved after 290 function evaluations\nOptimization goal achieved after 348 function evaluations\nOptimization goal achieved after 189 function evaluations\nOptimization goal achieved after 185 function evaluations\nOptimization goal achieved after 382 function evaluations\nOptimization goal achieved after 180 function evaluations\nOptimization goal achieved after 147 function evaluations\nOptimization goal achieved after 248 function evaluations\nOptimization goal achieved after 281 function evaluations\nOptimization goal achieved after 277 function evaluations\nOptimization goal achieved after 343 function evaluations\nOptimization goal achieved after 247 function evaluations\nOptimization goal achieved after 375 function evaluations\nOptimization goal achieved after 144 function evaluations\nOptimization goal achieved after 156 function evaluations\nOptimization goal achieved after 367 function evaluations\nOptimization goal achieved after 293 function evaluations\nOptimization goal achieved after 119 function evaluations\nOptimization goal achieved after 224 function evaluations\nOptimization goal achieved after 252 function evaluations\nOptimization goal achieved after 213 function evaluations\nOptimization goal achieved after 175 function evaluations\nOptimization goal achieved after 183 function evaluations\nOptimization goal achieved after 277 function evaluations\nOptimization goal achieved after 182 function evaluations\nOptimization goal achieved after 230 function evaluations\nOptimization goal achieved after 328 function evaluations\nOptimization goal achieved after 230 function evaluations\nOptimization goal achieved after 298 function evaluations\nOptimization goal achieved after 170 function evaluations\nOptimization goal achieved after 119 function evaluations\nOptimization goal achieved after 280 function evaluations\nOptimization goal achieved after 181 function evaluations\nOptimization goal achieved after 275 function evaluations\nOptimization goal achieved after 136 function evaluations\nOptimization goal achieved after 262 function evaluations\nOptimization goal achieved after 216 function evaluations\nOptimization goal achieved after 161 function evaluations\nOptimization goal achieved after 191 function evaluations\nOptimization goal achieved after 181 function evaluations\nOptimization goal achieved after 290 function evaluations\nOptimization goal achieved after 163 function evaluations\nOptimization goal achieved after 225 function evaluations\nOptimization goal achieved after 118 function evaluations\nOptimization goal achieved after 294 function evaluations\nOptimization goal achieved after 224 function evaluations\nOptimization goal achieved after 248 function evaluations\nOptimization goal achieved after 178 function evaluations\nOptimization goal achieved after 142 function evaluations\n... optimization finished\nThe best-fit point is:\n  - CKM::abs(V_ub) -> 0.0037871646799563356\n  - decay-constant::B_u -> 0.18944132772784553\n  - B->pi::f_+(0)@BCL2008 -> 0.24720353663241965\n  - B->pi::b_+^1@BCL2008 -> -2.102186500027978\n  - B->pi::b_+^2@BCL2008 -> 0.17933019953721052\n  - B->pi::b_+^3@BCL2008 -> -2.7616515890708637\n  - B->pi::b_0^1@BCL2008 -> 0.4883809721557377\n  - B->pi::b_0^2@BCL2008 -> 0.6661770137530367\n  - B->pi::b_0^3@BCL2008 -> 3.440386643912479\n  - B->pi::b_0^4@BCL2008 -> -3.8697037258052305\n  - B->pi::f_T(0)@BCL2008 -> 0.2450672553967581\n  - B->pi::b_T^1@BCL2008 -> -2.20703146723375\n  - B->pi::b_T^2@BCL2008 -> -1.0692166081129075\n  - B->pi::b_T^3@BCL2008 -> 2.0220129343336604\ntotal chi^2 = 28.57\ntotal dof   = 32\np value     = 64.08%\nindividual test statistics:\n  - B->pi::f_++f_0+f_T@FNAL+MILC:2015C: chi^2 / dof = 3.98 / 11, local_pvalue = 97.05%\n  - B->pi::f_++f_0@RBC+UKQCD:2015A: chi^2 / dof = 5.41 / 6, local_pvalue = 49.19%\n  - B->pi::form-factors[f_+,f_0,f_T]@LMvD:2021A: chi^2 / dof = 8.44 / 14, local_pvalue = 86.52%\n  - B^+->tau^+nu::BR@Belle:2014A: chi^2 / dof = 0.71 / 1, local_pvalue = 39.97%\n  - B^0->pi^-l^+nu::BR@HFLAV:2019A: chi^2 / dof = 10.03 / 13, local_pvalue = 69.17%\nFinal p value is 64.08%, indicating a successful fit\n"}], "tabbable": null, "tooltip": null}}, "2e815059cd2d43aba3bc7453b626d0d5": {"model_name": "LayoutModel", "model_module": "@jupyter-widgets/base", "model_module_version": "2.0.0", "state": {"_model_module": "@jupyter-widgets/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": null, "border_left": null, "border_right": null, "border_top": null, "bottom": null, "display": null, "flex": null, "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": null, "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": null, "padding": null, "right": null, "top": null, "visibility": null, "width": null}}, "4646ad2165de4999a3a9129fc3db30ee": {"model_name": "AccordionModel", "model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "AccordionModel", "_view_count": null, "_view_module": "@jupyter-widgets/controls", "_view_module_version": "2.0.0", "_view_name": "AccordionView", "box_style": "", "children": ["IPY_MODEL_0659ffaab90c49308207292cb8c8f1d7"], "layout": "IPY_MODEL_2e815059cd2d43aba3bc7453b626d0d5", "selected_index": null, "tabbable": null, "titles": ["data/CKM-all/mode-default"], "tooltip": null}}, "65d762c5d20a47a98a9cb76eed412438": {"model_name": "LayoutModel", "model_module": "@jupyter-widgets/base", "model_module_version": "2.0.0", "state": {"_model_module": "@jupyter-widgets/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": null, "border_left": null, "border_right": null, "border_top": null, "bottom": null, "display": null, "flex": null, "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": "200px", "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": "auto", "padding": null, "right": null, "top": null, "visibility": null, "width": null}}, "0297237636d6463296dbdb95b011c252": {"model_name": "OutputModel", "model_module": "@jupyter-widgets/output", "model_module_version": "1.0.0", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets/output", "_model_module_version": "1.0.0", "_model_name": "OutputModel", "_view_count": null, "_view_module": "@jupyter-widgets/output", "_view_module_version": "1.0.0", "_view_name": "OutputView", "layout": "IPY_MODEL_65d762c5d20a47a98a9cb76eed412438", "msg_id": "", "outputs": [{"output_type": "stream", "name": "stderr", "text": "Drawing figure CKM-all-corner\nSaving figure CKM-all-corner in 'pdf' format\nSaving figure CKM-all-corner in 'png' format\n... drawing finished\n"}], "tabbable": null, "tooltip": null}}, "5fd12ac0de494061a9585efdd54b78ee": {"model_name": "LayoutModel", "model_module": "@jupyter-widgets/base", "model_module_version": "2.0.0", "state": {"_model_module": "@jupyter-widgets/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": null, "border_left": null, "border_right": null, "border_top": null, "bottom": null, "display": null, "flex": null, "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": null, "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": null, "padding": null, "right": null, "top": null, "visibility": null, "width": null}}, "f0b2b28715d04677a91eae58065705ed": {"model_name": "AccordionModel", "model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "AccordionModel", "_view_count": null, "_view_module": "@jupyter-widgets/controls", "_view_module_version": "2.0.0", "_view_name": "AccordionView", "box_style": "", "children": ["IPY_MODEL_0297237636d6463296dbdb95b011c252"], "layout": "IPY_MODEL_5fd12ac0de494061a9585efdd54b78ee", "selected_index": null, "tabbable": null, "titles": ["figures"], "tooltip": null}}, "e539c649abcc4f68843bc5e8745f53be": {"model_name": "LayoutModel", "model_module": "@jupyter-widgets/base", "model_module_version": "2.0.0", "state": {"_model_module": "@jupyter-widgets/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": null, "border_left": null, "border_right": null, "border_top": null, "bottom": null, "display": null, "flex": null, "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": "200px", "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": "auto", "padding": null, "right": null, "top": null, "visibility": null, "width": null}}, "a18276da685f4f81990b8aae85305140": {"model_name": "OutputModel", "model_module": "@jupyter-widgets/output", "model_module_version": "1.0.0", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets/output", "_model_module_version": "1.0.0", "_model_name": "OutputModel", "_view_count": null, "_view_module": "@jupyter-widgets/output", "_view_module_version": "1.0.0", "_view_name": "OutputView", "layout": "IPY_MODEL_e539c649abcc4f68843bc5e8745f53be", "msg_id": "", "outputs": [{"output_type": "stream", "name": "stderr", "text": "Beginning sampling...\nCreating analysis with 15 priors, 5 EOS-wide constraints, 1 global options, 0 manually-entered constraints and 1 fixed parameters.\nlikelihood probably depends on 404 parameter(s) that do not appear in the prior; check prior?\niteration 2396 | batch: 1 | bound: 10 | nc: 35 | ncall: 72075 | eff(%):  3.170 | loglstar: 241.081 < 244.699 | logz: 221.584 +/-  2.661 | stop: 1398.641\n/opt/venv/lib/python3.14/site-packages/dynesty/sampler.py:1081: UserWarning: The sampling was stopped short due to maxiter/maxcall limit the delta(log(z)) criterion is not achieved; posterior may be poorly sampled\n  warnings.warn('The sampling was stopped short due to'\n...finished!\nFinished sampling with 4001 samples (effective sample size 1630) and evidence estimate 223.70 +/- 0.40\n"}], "tabbable": null, "tooltip": null}}, "d31212a844264e73812342839702b74d": {"model_name": "LayoutModel", "model_module": "@jupyter-widgets/base", "model_module_version": "2.0.0", "state": {"_model_module": "@jupyter-widgets/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": null, "border_left": null, "border_right": null, "border_top": null, "bottom": null, "display": null, "flex": null, "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": null, "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": null, "padding": null, "right": null, "top": null, "visibility": null, "width": null}}, "c423fb01590d4c7383e6be262292b922": {"model_name": "AccordionModel", "model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "AccordionModel", "_view_count": null, "_view_module": "@jupyter-widgets/controls", "_view_module_version": "2.0.0", "_view_name": "AccordionView", "box_style": "", "children": ["IPY_MODEL_a18276da685f4f81990b8aae85305140"], "layout": "IPY_MODEL_d31212a844264e73812342839702b74d", "selected_index": null, "tabbable": null, "titles": ["data/WET-all/nested"], "tooltip": null}}, "a6a7d8bc23184996b79f11373ceb05c8": {"model_name": "LayoutModel", "model_module": "@jupyter-widgets/base", "model_module_version": "2.0.0", "state": {"_model_module": "@jupyter-widgets/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": null, "border_left": null, "border_right": null, "border_top": null, "bottom": null, "display": null, "flex": null, "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": "200px", "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": "auto", "padding": null, "right": null, "top": null, "visibility": null, "width": null}}, "5eb79d1088f948fbb081405e0a63cf51": {"model_name": "OutputModel", "model_module": "@jupyter-widgets/output", "model_module_version": "1.0.0", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets/output", "_model_module_version": "1.0.0", "_model_name": "OutputModel", "_view_count": null, "_view_module": "@jupyter-widgets/output", "_view_module_version": "1.0.0", "_view_name": "OutputView", "layout": "IPY_MODEL_a6a7d8bc23184996b79f11373ceb05c8", "msg_id": "", "outputs": [{"output_type": "stream", "name": "stderr", "text": "Drawing figure WET-all-corner\nSaving figure WET-all-corner in 'pdf' format\nSaving figure WET-all-corner in 'png' format\n... drawing finished\n"}], "tabbable": null, "tooltip": null}}, "b3f539e329bb4cb790a85020946a6bc1": {"model_name": "LayoutModel", "model_module": "@jupyter-widgets/base", "model_module_version": "2.0.0", "state": {"_model_module": "@jupyter-widgets/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": null, "border_left": null, "border_right": null, "border_top": null, "bottom": null, "display": null, "flex": null, "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": null, "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": null, "padding": null, "right": null, "top": null, "visibility": null, "width": null}}, "2fc188562f7f4cabb4d5d709c0bb2d24": {"model_name": "AccordionModel", "model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "AccordionModel", "_view_count": null, "_view_module": "@jupyter-widgets/controls", "_view_module_version": "2.0.0", "_view_name": "AccordionView", "box_style": "", "children": ["IPY_MODEL_5eb79d1088f948fbb081405e0a63cf51"], "layout": "IPY_MODEL_b3f539e329bb4cb790a85020946a6bc1", "selected_index": null, "tabbable": null, "titles": ["figures"], "tooltip": null}}, "29dd3860f11f4bc7a3fc64e607c42aa6": {"model_name": "LayoutModel", "model_module": "@jupyter-widgets/base", "model_module_version": "2.0.0", "state": {"_model_module": "@jupyter-widgets/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": null, "border_left": null, "border_right": null, "border_top": null, "bottom": null, "display": null, "flex": null, "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": "200px", "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": "auto", "padding": null, "right": null, "top": null, "visibility": null, "width": null}}, "2b8f253a4ef54aac8d7e8822804a608a": {"model_name": "OutputModel", "model_module": "@jupyter-widgets/output", "model_module_version": "1.0.0", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets/output", "_model_module_version": "1.0.0", "_model_name": "OutputModel", "_view_count": null, "_view_module": "@jupyter-widgets/output", "_view_module_version": "1.0.0", "_view_name": "OutputView", "layout": "IPY_MODEL_29dd3860f11f4bc7a3fc64e607c42aa6", "msg_id": "", "outputs": [{"output_type": "stream", "name": "stderr", "text": "Creating analysis with 14 priors, 5 EOS-wide constraints, 1 global options, 0 manually-entered constraints and 0 fixed parameters.\nlikelihood probably depends on 61 parameter(s) that do not appear in the prior; check prior?\nPredicting observables from set 'leptonic-BR-CKM' for 4001 samples\n"}, {"output_type": "display_data", "metadata": {}, "data": {"text/plain": "  0%|          | 0/4001 [00:00<?, ?it/s]", "application/vnd.jupyter.widget-view+json": {"version_major": 2, "version_minor": 0, "model_id": "c2db52edb4224d39ab71a66890643ee2"}}}, {"output_type": "stream", "name": "stderr", "text": "... done\n"}], "tabbable": null, "tooltip": null}}, "9c4bc2fe11834d1498bafd7381c691f9": {"model_name": "LayoutModel", "model_module": "@jupyter-widgets/base", "model_module_version": "2.0.0", "state": {"_model_module": "@jupyter-widgets/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": null, "border_left": null, "border_right": null, "border_top": null, "bottom": null, "display": null, "flex": null, "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": null, "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": null, "padding": null, "right": null, "top": null, "visibility": null, "width": null}}, "b28004532a044ae587813b2e99c51d19": {"model_name": "AccordionModel", "model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "AccordionModel", "_view_count": null, "_view_module": "@jupyter-widgets/controls", "_view_module_version": "2.0.0", "_view_name": "AccordionView", "box_style": "", "children": ["IPY_MODEL_2b8f253a4ef54aac8d7e8822804a608a"], "layout": "IPY_MODEL_9c4bc2fe11834d1498bafd7381c691f9", "selected_index": null, "tabbable": null, "titles": ["data/CKM-all/pred-leptonic-BR-CKM"], "tooltip": null}}, "b8e80bf472ef4bd687f27571cfeac4b2": {"model_name": "LayoutModel", "model_module": "@jupyter-widgets/base", "model_module_version": "2.0.0", "state": {"_model_module": "@jupyter-widgets/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": null, "border_left": null, "border_right": null, "border_top": null, "bottom": null, "display": null, "flex": null, "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": null, "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": null, "padding": null, "right": null, "top": null, "visibility": null, "width": null}}, "523eec911fe04621b46eb00fd6a8e721": {"model_name": "ProgressStyleModel", "model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "state": {"_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "ProgressStyleModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "StyleView", "bar_color": null, "description_width": ""}}, "fb433f3140d44c1e86aac85fa950c5f9": {"model_name": "FloatProgressModel", "model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "FloatProgressModel", "_view_count": null, "_view_module": "@jupyter-widgets/controls", "_view_module_version": "2.0.0", "_view_name": "ProgressView", "bar_style": "success", "description": "", "description_allow_html": false, "layout": "IPY_MODEL_b8e80bf472ef4bd687f27571cfeac4b2", "max": 4001.0, "min": 0.0, "orientation": "horizontal", "style": "IPY_MODEL_523eec911fe04621b46eb00fd6a8e721", "tabbable": null, "tooltip": null, "value": 4001.0}}, "2664d7d427104c1d8cb06a0e838938cf": {"model_name": "LayoutModel", "model_module": "@jupyter-widgets/base", "model_module_version": "2.0.0", "state": {"_model_module": "@jupyter-widgets/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": null, "border_left": null, "border_right": null, "border_top": null, "bottom": null, "display": null, "flex": null, "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": null, "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": null, "padding": null, "right": null, "top": null, "visibility": null, "width": null}}, "dcbd7bbedddd4a48b0819c1b0074fc5e": {"model_name": "HTMLStyleModel", "model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "state": {"_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "HTMLStyleModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "StyleView", "background": null, "description_width": "", "font_size": null, "text_color": null}}, "a731fa36032c404f8019a14652a0e2c3": {"model_name": "HTMLModel", "model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "HTMLModel", "_view_count": null, "_view_module": "@jupyter-widgets/controls", "_view_module_version": "2.0.0", "_view_name": "HTMLView", "description": "", "description_allow_html": false, "layout": "IPY_MODEL_2664d7d427104c1d8cb06a0e838938cf", "placeholder": "\u200b", "style": "IPY_MODEL_dcbd7bbedddd4a48b0819c1b0074fc5e", "tabbable": null, "tooltip": null, "value": "100%"}}, "11fc8052f0cc4002b214f43abb5cff62": {"model_name": "LayoutModel", "model_module": "@jupyter-widgets/base", "model_module_version": "2.0.0", "state": {"_model_module": "@jupyter-widgets/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": null, "border_left": null, "border_right": null, "border_top": null, "bottom": null, "display": null, "flex": null, "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": null, "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": null, "padding": null, "right": null, "top": null, "visibility": null, "width": null}}, "9cdde2ad738a496cae9c6af164520920": {"model_name": "HTMLStyleModel", "model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "state": {"_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "HTMLStyleModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "StyleView", "background": null, "description_width": "", "font_size": null, "text_color": null}}, "b098173d43a24e3f82e4eba89fb9c8ee": {"model_name": "HTMLModel", "model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "HTMLModel", "_view_count": null, "_view_module": "@jupyter-widgets/controls", "_view_module_version": "2.0.0", "_view_name": "HTMLView", "description": "", "description_allow_html": false, "layout": "IPY_MODEL_11fc8052f0cc4002b214f43abb5cff62", "placeholder": "\u200b", "style": "IPY_MODEL_9cdde2ad738a496cae9c6af164520920", "tabbable": null, "tooltip": null, "value": "\u20074001/4001\u2007[00:00&lt;00:00,\u200744992.67it/s]"}}, "c5ca51a664d3418db7efcbc63da06b6b": {"model_name": "LayoutModel", "model_module": "@jupyter-widgets/base", "model_module_version": "2.0.0", "state": {"_model_module": "@jupyter-widgets/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": null, "border_left": null, "border_right": null, "border_top": null, "bottom": null, "display": null, "flex": null, "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": null, "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": null, "padding": null, "right": null, "top": null, "visibility": null, "width": null}}, "c2db52edb4224d39ab71a66890643ee2": {"model_name": "HBoxModel", "model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "HBoxModel", "_view_count": null, "_view_module": "@jupyter-widgets/controls", "_view_module_version": "2.0.0", "_view_name": "HBoxView", "box_style": "", "children": ["IPY_MODEL_a731fa36032c404f8019a14652a0e2c3", "IPY_MODEL_fb433f3140d44c1e86aac85fa950c5f9", "IPY_MODEL_b098173d43a24e3f82e4eba89fb9c8ee"], "layout": "IPY_MODEL_c5ca51a664d3418db7efcbc63da06b6b", "tabbable": null, "tooltip": null}}, "97b9e11a578643eea3d2b65de16d6eae": {"model_name": "LayoutModel", "model_module": "@jupyter-widgets/base", "model_module_version": "2.0.0", "state": {"_model_module": "@jupyter-widgets/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": null, "border_left": null, "border_right": null, "border_top": null, "bottom": null, "display": null, "flex": null, "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": "200px", "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": "auto", "padding": null, "right": null, "top": null, "visibility": null, "width": null}}, "e905115617f84c26bcd854040baff879": {"model_name": "OutputModel", "model_module": "@jupyter-widgets/output", "model_module_version": "1.0.0", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets/output", "_model_module_version": "1.0.0", "_model_name": "OutputModel", "_view_count": null, "_view_module": "@jupyter-widgets/output", "_view_module_version": "1.0.0", "_view_name": "OutputView", "layout": "IPY_MODEL_97b9e11a578643eea3d2b65de16d6eae", "msg_id": "", "outputs": [{"output_type": "stream", "name": "stderr", "text": "Creating analysis with 15 priors, 5 EOS-wide constraints, 1 global options, 0 manually-entered constraints and 1 fixed parameters.\nlikelihood probably depends on 404 parameter(s) that do not appear in the prior; check prior?\nPredicting observables from set 'leptonic-BR-WET' for 4001 samples\n"}, {"output_type": "display_data", "metadata": {}, "data": {"text/plain": "  0%|          | 0/4001 [00:00<?, ?it/s]", "application/vnd.jupyter.widget-view+json": {"version_major": 2, "version_minor": 0, "model_id": "210e2e9ea37447f3970def989afcdc76"}}}, {"output_type": "stream", "name": "stderr", "text": "... done\n"}], "tabbable": null, "tooltip": null}}, "a8015ab218c84f318a46a89299470a7d": {"model_name": "LayoutModel", "model_module": "@jupyter-widgets/base", "model_module_version": "2.0.0", "state": {"_model_module": "@jupyter-widgets/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": null, "border_left": null, "border_right": null, "border_top": null, "bottom": null, "display": null, "flex": null, "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": null, "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": null, "padding": null, "right": null, "top": null, "visibility": null, "width": null}}, "e9badb653f5a40e1bf8b06d63f8ff271": {"model_name": "AccordionModel", "model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "AccordionModel", "_view_count": null, "_view_module": "@jupyter-widgets/controls", "_view_module_version": "2.0.0", "_view_name": "AccordionView", "box_style": "", "children": ["IPY_MODEL_e905115617f84c26bcd854040baff879"], "layout": "IPY_MODEL_a8015ab218c84f318a46a89299470a7d", "selected_index": null, "tabbable": null, "titles": ["data/WET-all/pred-leptonic-BR-WET"], "tooltip": null}}, "716bc7d6a89140339723de90cce19f49": {"model_name": "LayoutModel", "model_module": "@jupyter-widgets/base", "model_module_version": "2.0.0", "state": {"_model_module": "@jupyter-widgets/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": null, "border_left": null, "border_right": null, "border_top": null, "bottom": null, "display": null, "flex": null, "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": null, "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": null, "padding": null, "right": null, "top": null, "visibility": null, "width": null}}, "e4414c50f58a4c2ea34ff1fd793b9c73": {"model_name": "ProgressStyleModel", "model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "state": {"_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "ProgressStyleModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "StyleView", "bar_color": null, "description_width": ""}}, "b15a8bc28fe14370ba6f9d9c0a7f334b": {"model_name": "FloatProgressModel", "model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "FloatProgressModel", "_view_count": null, "_view_module": "@jupyter-widgets/controls", "_view_module_version": "2.0.0", "_view_name": "ProgressView", "bar_style": "success", "description": "", "description_allow_html": false, "layout": "IPY_MODEL_716bc7d6a89140339723de90cce19f49", "max": 4001.0, "min": 0.0, "orientation": "horizontal", "style": "IPY_MODEL_e4414c50f58a4c2ea34ff1fd793b9c73", "tabbable": null, "tooltip": null, "value": 4001.0}}, "73f1242813df44488ee2446a28d487bb": {"model_name": "LayoutModel", "model_module": "@jupyter-widgets/base", "model_module_version": "2.0.0", "state": {"_model_module": "@jupyter-widgets/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": null, "border_left": null, "border_right": null, "border_top": null, "bottom": null, "display": null, "flex": null, "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": null, "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": null, "padding": null, "right": null, "top": null, "visibility": null, "width": null}}, "e0af01ab1d574856b2de095910016d45": {"model_name": "HTMLStyleModel", "model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "state": {"_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "HTMLStyleModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "StyleView", "background": null, "description_width": "", "font_size": null, "text_color": null}}, "7ef4f947d00c4ea680440e50d33a7867": {"model_name": "HTMLModel", "model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "HTMLModel", "_view_count": null, "_view_module": "@jupyter-widgets/controls", "_view_module_version": "2.0.0", "_view_name": "HTMLView", "description": "", "description_allow_html": false, "layout": "IPY_MODEL_73f1242813df44488ee2446a28d487bb", "placeholder": "\u200b", "style": "IPY_MODEL_e0af01ab1d574856b2de095910016d45", "tabbable": null, "tooltip": null, "value": "100%"}}, "1e88188ec39f459ea6883741c98f29a4": {"model_name": "LayoutModel", "model_module": "@jupyter-widgets/base", "model_module_version": "2.0.0", "state": {"_model_module": "@jupyter-widgets/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": null, "border_left": null, "border_right": null, "border_top": null, "bottom": null, "display": null, "flex": null, "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": null, "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": null, "padding": null, "right": null, "top": null, "visibility": null, "width": null}}, "29744f3e0af242c9bc1a61325ee9908e": {"model_name": "HTMLStyleModel", "model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "state": {"_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "HTMLStyleModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "StyleView", "background": null, "description_width": "", "font_size": null, "text_color": null}}, "602d4d8e8a2e41ec889f18059dc5fcfb": {"model_name": "HTMLModel", "model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "HTMLModel", "_view_count": null, "_view_module": "@jupyter-widgets/controls", "_view_module_version": "2.0.0", "_view_name": "HTMLView", "description": "", "description_allow_html": false, "layout": "IPY_MODEL_1e88188ec39f459ea6883741c98f29a4", "placeholder": "\u200b", "style": "IPY_MODEL_29744f3e0af242c9bc1a61325ee9908e", "tabbable": null, "tooltip": null, "value": "\u20074001/4001\u2007[00:00&lt;00:00,\u200739676.16it/s]"}}, "97714f6fcc4940e0adb574548207c43b": {"model_name": "LayoutModel", "model_module": "@jupyter-widgets/base", "model_module_version": "2.0.0", "state": {"_model_module": "@jupyter-widgets/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": null, "border_left": null, "border_right": null, "border_top": null, "bottom": null, "display": null, "flex": null, "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": null, "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": null, "padding": null, "right": null, "top": null, "visibility": null, "width": null}}, "210e2e9ea37447f3970def989afcdc76": {"model_name": "HBoxModel", "model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "HBoxModel", "_view_count": null, "_view_module": "@jupyter-widgets/controls", "_view_module_version": "2.0.0", "_view_name": "HBoxView", "box_style": "", "children": ["IPY_MODEL_7ef4f947d00c4ea680440e50d33a7867", "IPY_MODEL_b15a8bc28fe14370ba6f9d9c0a7f334b", "IPY_MODEL_602d4d8e8a2e41ec889f18059dc5fcfb"], "layout": "IPY_MODEL_97714f6fcc4940e0adb574548207c43b", "tabbable": null, "tooltip": null}}, "e118f83f50944b2d8c6077f6aea09287": {"model_name": "LayoutModel", "model_module": "@jupyter-widgets/base", "model_module_version": "2.0.0", "state": {"_model_module": "@jupyter-widgets/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": null, "border_left": null, "border_right": null, "border_top": null, "bottom": null, "display": null, "flex": null, "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": "200px", "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": "auto", "padding": null, "right": null, "top": null, "visibility": null, "width": null}}, "a5a244a9ee354bf3a44a3f4840ec8d15": {"model_name": "OutputModel", "model_module": "@jupyter-widgets/output", "model_module_version": "1.0.0", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets/output", "_model_module_version": "1.0.0", "_model_name": "OutputModel", "_view_count": null, "_view_module": "@jupyter-widgets/output", "_view_module_version": "1.0.0", "_view_name": "OutputView", "layout": "IPY_MODEL_e118f83f50944b2d8c6077f6aea09287", "msg_id": "", "outputs": [{"output_type": "stream", "name": "stderr", "text": "Creating analysis with 14 priors, 5 EOS-wide constraints, 1 global options, 0 manually-entered constraints and 0 fixed parameters.\nlikelihood probably depends on 61 parameter(s) that do not appear in the prior; check prior?\nPredicting observables from set 'R_pi' for 4001 samples\n"}, {"output_type": "display_data", "metadata": {}, "data": {"text/plain": "  0%|          | 0/4001 [00:00<?, ?it/s]", "application/vnd.jupyter.widget-view+json": {"version_major": 2, "version_minor": 0, "model_id": "4a5cfdfa52e14525ad3352c0c057666e"}}}, {"output_type": "stream", "name": "stderr", "text": "... done\n"}], "tabbable": null, "tooltip": null}}, "272522c8749c477da578aa4c62867ef9": {"model_name": "LayoutModel", "model_module": "@jupyter-widgets/base", "model_module_version": "2.0.0", "state": {"_model_module": "@jupyter-widgets/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": null, "border_left": null, "border_right": null, "border_top": null, "bottom": null, "display": null, "flex": null, "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": null, "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": null, "padding": null, "right": null, "top": null, "visibility": null, "width": null}}, "1ccb552d90334e748a3ad125f2ea95c1": {"model_name": "AccordionModel", "model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "AccordionModel", "_view_count": null, "_view_module": "@jupyter-widgets/controls", "_view_module_version": "2.0.0", "_view_name": "AccordionView", "box_style": "", "children": ["IPY_MODEL_a5a244a9ee354bf3a44a3f4840ec8d15"], "layout": "IPY_MODEL_272522c8749c477da578aa4c62867ef9", "selected_index": null, "tabbable": null, "titles": ["data/CKM-all/pred-R_pi"], "tooltip": null}}, "64a90bf05031456d878b64d6194244f9": {"model_name": "LayoutModel", "model_module": "@jupyter-widgets/base", "model_module_version": "2.0.0", "state": {"_model_module": "@jupyter-widgets/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": null, "border_left": null, "border_right": null, "border_top": null, "bottom": null, "display": null, "flex": null, "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": null, "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": null, "padding": null, "right": null, "top": null, "visibility": null, "width": null}}, "75704408a31247c9ae4c3452164be718": {"model_name": "ProgressStyleModel", "model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "state": {"_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "ProgressStyleModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "StyleView", "bar_color": null, "description_width": ""}}, "001b3e70b5ee488c85310cdd43ec3ca4": {"model_name": "FloatProgressModel", "model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "FloatProgressModel", "_view_count": null, "_view_module": "@jupyter-widgets/controls", "_view_module_version": "2.0.0", "_view_name": "ProgressView", "bar_style": "success", "description": "", "description_allow_html": false, "layout": "IPY_MODEL_64a90bf05031456d878b64d6194244f9", "max": 4001.0, "min": 0.0, "orientation": "horizontal", "style": "IPY_MODEL_75704408a31247c9ae4c3452164be718", "tabbable": null, "tooltip": null, "value": 4001.0}}, "a6fb4cb85d8c45a3ab80919b9a3d8f2f": {"model_name": "LayoutModel", "model_module": "@jupyter-widgets/base", "model_module_version": "2.0.0", "state": {"_model_module": "@jupyter-widgets/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": null, "border_left": null, "border_right": null, "border_top": null, "bottom": null, "display": null, "flex": null, "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": null, "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": null, "padding": null, "right": null, "top": null, "visibility": null, "width": null}}, "a950440630254cb1afd89aad3370ed27": {"model_name": "HTMLStyleModel", "model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "state": {"_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "HTMLStyleModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "StyleView", "background": null, "description_width": "", "font_size": null, "text_color": null}}, "0d170d56706d4f08b7bf1934dbb682ff": {"model_name": "HTMLModel", "model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "HTMLModel", "_view_count": null, "_view_module": "@jupyter-widgets/controls", "_view_module_version": "2.0.0", "_view_name": "HTMLView", "description": "", "description_allow_html": false, "layout": "IPY_MODEL_a6fb4cb85d8c45a3ab80919b9a3d8f2f", "placeholder": "\u200b", "style": "IPY_MODEL_a950440630254cb1afd89aad3370ed27", "tabbable": null, "tooltip": null, "value": "100%"}}, "141902158b1645ac8545a77d8b6fc299": {"model_name": "LayoutModel", "model_module": "@jupyter-widgets/base", "model_module_version": "2.0.0", "state": {"_model_module": "@jupyter-widgets/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": null, "border_left": null, "border_right": null, "border_top": null, "bottom": null, "display": null, "flex": null, "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": null, "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": null, "padding": null, "right": null, "top": null, "visibility": null, "width": null}}, "c1dd0fb1c6b94ffe8974e022818df7c2": {"model_name": "HTMLStyleModel", "model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "state": {"_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "HTMLStyleModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "StyleView", "background": null, "description_width": "", "font_size": null, "text_color": null}}, "e25929ab34d7496fb74e7461b5a3eed4": {"model_name": "HTMLModel", "model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "HTMLModel", "_view_count": null, "_view_module": "@jupyter-widgets/controls", "_view_module_version": "2.0.0", "_view_name": "HTMLView", "description": "", "description_allow_html": false, "layout": "IPY_MODEL_141902158b1645ac8545a77d8b6fc299", "placeholder": "\u200b", "style": "IPY_MODEL_c1dd0fb1c6b94ffe8974e022818df7c2", "tabbable": null, "tooltip": null, "value": "\u20074001/4001\u2007[00:00&lt;00:00,\u20079717.25it/s]"}}, "91f463ee659846da95e8d80f2124fdd9": {"model_name": "LayoutModel", "model_module": "@jupyter-widgets/base", "model_module_version": "2.0.0", "state": {"_model_module": "@jupyter-widgets/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": null, "border_left": null, "border_right": null, "border_top": null, "bottom": null, "display": null, "flex": null, "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": null, "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": null, "padding": null, "right": null, "top": null, "visibility": null, "width": null}}, "4a5cfdfa52e14525ad3352c0c057666e": {"model_name": "HBoxModel", "model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "HBoxModel", "_view_count": null, "_view_module": "@jupyter-widgets/controls", "_view_module_version": "2.0.0", "_view_name": "HBoxView", "box_style": "", "children": ["IPY_MODEL_0d170d56706d4f08b7bf1934dbb682ff", "IPY_MODEL_001b3e70b5ee488c85310cdd43ec3ca4", "IPY_MODEL_e25929ab34d7496fb74e7461b5a3eed4"], "layout": "IPY_MODEL_91f463ee659846da95e8d80f2124fdd9", "tabbable": null, "tooltip": null}}, "b015d3eaedde4dc7b7d9026fa3c16214": {"model_name": "LayoutModel", "model_module": "@jupyter-widgets/base", "model_module_version": "2.0.0", "state": {"_model_module": "@jupyter-widgets/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": null, "border_left": null, "border_right": null, "border_top": null, "bottom": null, "display": null, "flex": null, "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": "200px", "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": "auto", "padding": null, "right": null, "top": null, "visibility": null, "width": null}}, "2b6593ba92f7429ab463c74c53350573": {"model_name": "OutputModel", "model_module": "@jupyter-widgets/output", "model_module_version": "1.0.0", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets/output", "_model_module_version": "1.0.0", "_model_name": "OutputModel", "_view_count": null, "_view_module": "@jupyter-widgets/output", "_view_module_version": "1.0.0", "_view_name": "OutputView", "layout": "IPY_MODEL_b015d3eaedde4dc7b7d9026fa3c16214", "msg_id": "", "outputs": [{"output_type": "display_data", "metadata": {}, "data": {"text/plain": "Accordion(children=(Output(layout=Layout(height='200px', overflow='auto')),), titles=('data/CKM-all/nested',))", "application/vnd.jupyter.widget-view+json": {"version_major": 2, "version_minor": 0, "model_id": "9ec4c070bb704d99b0dc7bccddd534ff"}}}], "tabbable": null, "tooltip": null}}, "d94fd846ecb449dca644148d7ae01e13": {"model_name": "LayoutModel", "model_module": "@jupyter-widgets/base", "model_module_version": "2.0.0", "state": {"_model_module": "@jupyter-widgets/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": null, "border_left": null, "border_right": null, "border_top": null, "bottom": null, "display": null, "flex": null, "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": null, "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": null, "padding": null, "right": null, "top": null, "visibility": null, "width": null}}, "8c3abb13c3864611a19fe4513e1d84f1": {"model_name": "AccordionModel", "model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "AccordionModel", "_view_count": null, "_view_module": "@jupyter-widgets/controls", "_view_module_version": "2.0.0", "_view_name": "AccordionView", "box_style": "", "children": ["IPY_MODEL_2b6593ba92f7429ab463c74c53350573"], "layout": "IPY_MODEL_d94fd846ecb449dca644148d7ae01e13", "selected_index": null, "tabbable": null, "titles": [""], "tooltip": null}}, "329a52c8db6d48e6a8adab762580830c": {"model_name": "LayoutModel", "model_module": "@jupyter-widgets/base", "model_module_version": "2.0.0", "state": {"_model_module": "@jupyter-widgets/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": null, "border_left": null, "border_right": null, "border_top": null, "bottom": null, "display": null, "flex": null, "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": "200px", "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": "auto", "padding": null, "right": null, "top": null, "visibility": null, "width": null}}, "b2fd4e6bceae490cbb62c670eaf48322": {"model_name": "OutputModel", "model_module": "@jupyter-widgets/output", "model_module_version": "1.0.0", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets/output", "_model_module_version": "1.0.0", "_model_name": "OutputModel", "_view_count": null, "_view_module": "@jupyter-widgets/output", "_view_module_version": "1.0.0", "_view_name": "OutputView", "layout": "IPY_MODEL_329a52c8db6d48e6a8adab762580830c", "msg_id": "", "outputs": [{"output_type": "stream", "name": "stderr", "text": "Beginning sampling...\nCreating analysis with 14 priors, 5 EOS-wide constraints, 1 global options, 0 manually-entered constraints and 0 fixed parameters.\nlikelihood probably depends on 406 parameter(s) that do not appear in the prior; check prior?\niteration 2472 | batch: 1 | bound: 9 | nc: 34 | ncall: 72622 | eff(%):  3.252 | loglstar: 246.184 < 247.675 | logz: 226.939 +/-  3.246 | stop: 3699.701\n/opt/venv/lib/python3.14/site-packages/dynesty/sampler.py:1081: UserWarning: The sampling was stopped short due to maxiter/maxcall limit the delta(log(z)) criterion is not achieved; posterior may be poorly sampled\n  warnings.warn('The sampling was stopped short due to'\n...finished!\nFinished sampling with 4075 samples (effective sample size 1955) and evidence estimate 226.27 +/- 0.34\n"}], "tabbable": null, "tooltip": null}}, "9e6aa0d3545b47a09bd96004921c15e3": {"model_name": "LayoutModel", "model_module": "@jupyter-widgets/base", "model_module_version": "2.0.0", "state": {"_model_module": "@jupyter-widgets/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": null, "border_left": null, "border_right": null, "border_top": null, "bottom": null, "display": null, "flex": null, "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": null, "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": null, "padding": null, "right": null, "top": null, "visibility": null, "width": null}}, "9ec4c070bb704d99b0dc7bccddd534ff": {"model_name": "AccordionModel", "model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "AccordionModel", "_view_count": null, "_view_module": "@jupyter-widgets/controls", "_view_module_version": "2.0.0", "_view_name": "AccordionView", "box_style": "", "children": ["IPY_MODEL_b2fd4e6bceae490cbb62c670eaf48322"], "layout": "IPY_MODEL_9e6aa0d3545b47a09bd96004921c15e3", "selected_index": null, "tabbable": null, "titles": ["data/CKM-all/nested"], "tooltip": null}}}, "version_major": 2, "version_minor": 0}
+</script></section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="detector-level.html" class="btn btn-neutral float-left" title="Detector-Level PDFs" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="tasks.html" class="btn btn-neutral float-right" title="Common Tasks in Phenomenological Analyses" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2019-2026, The EOS Authors.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
