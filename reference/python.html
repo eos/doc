@@ -2697,7 +2697,7 @@ evaluated at the analysis’ current parameter values.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="eos.Analysis.log_pdf">
 <span class="sig-name descname"><span class="pre">log_pdf</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">u</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#eos.Analysis.log_pdf" title="Link to this definition"></a></dt>
-<dd><p>Adapter for use with external optimization software (e.g. pypmc) to aid when optimizing the log(posterior).</p>
+<dd><p>Adapter for use with external optimization software (e.g. scipy) to aid when optimizing the log(posterior).</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -2839,8 +2839,9 @@ The default value of 1 disables this feature, a value of 0 means that all previo
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>A tuple of the parameters as array of length N = step_N * steps + final_N, the (linear) weights as array of length N, the posterior values as array of length N, and the
-final proposal function as pypmc.density.mixture.MixtureDensity.</p>
+<dd class="field-even"><p>A tuple of the parameters as array of length N &lt;= step_N * steps + final_N, the (linear) weights as array of length N, the posterior values as array of length N, and the
+final proposal function as pypmc.density.mixture.MixtureDensity.
+Proposal draws outside of the unit hypercube carry zero weight and are not returned.</p>
 </dd>
 </dl>
 <p>This method should be called after obtaining approximate samples of the
